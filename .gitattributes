@@ -1,0 +1,18 @@
+# Байт-в-байт: без нормализации переводов строк и автоконвертации CRLF/LF,
+# чтобы sha256 артефактов (qqqf.py, plan.json, voice.db) совпадал на любом сервере.
+* -text
+
+*.wav binary
+*.mp4 binary
+*.mkv binary
+*.onnx binary
+*.db binary
+*.png binary
+*.jpg binary
+*.npz binary
+*.fst binary
+*.ie binary
+*.mdl binary
+*.mat binary
+*.dubm binary
+*.pcl binary

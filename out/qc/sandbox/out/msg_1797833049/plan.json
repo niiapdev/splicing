@@ -1,0 +1,1635 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "сегодня прекрасная погода и мы идем гулять парк здравствуйте дорогие друзья рады приветствовать вас на нашем празднике спасибо большое за внимание хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбайся будет замечательно раз два три четыре пять начинаем играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк нашем привет книги парк нашем привет в вдохновение",
+ "input_tokens": [
+  "сегодня",
+  "прекрасная",
+  "погода",
+  "и",
+  "мы",
+  "идем",
+  "гулять",
+  "парк",
+  "здравствуйте",
+  "дорогие",
+  "друзья",
+  "рады",
+  "приветствовать",
+  "вас",
+  "на",
+  "нашем",
+  "празднике",
+  "спасибо",
+  "большое",
+  "за",
+  "внимание",
+  "хорошего",
+  "настроения",
+  "привет",
+  "как",
+  "дела",
+  "я",
+  "сказал",
+  "иди",
+  "сюда",
+  "да",
+  "все",
+  "хорошо",
+  "добрый",
+  "день",
+  "уважаемые",
+  "собрались",
+  "здесь",
+  "чтобы",
+  "сказать",
+  "самые",
+  "теплые",
+  "слова",
+  "пусть",
+  "каждый",
+  "приносит",
+  "радость",
+  "удачу",
+  "смотри",
+  "слушай",
+  "улыбайся",
+  "будет",
+  "замечательно",
+  "раз",
+  "два",
+  "три",
+  "четыре",
+  "пять",
+  "начинаем",
+  "играть",
+  "люблю",
+  "смотреть",
+  "кино",
+  "читать",
+  "книги",
+  "слушать",
+  "музыку",
+  "приходите",
+  "почаще",
+  "до",
+  "свидания",
+  "новых",
+  "встреч",
+  "книги",
+  "парк",
+  "нашем",
+  "привет",
+  "книги",
+  "парк",
+  "нашем",
+  "привет",
+  "в",
+  "вдохновение"
+ ],
+ "plan_tokens": [
+  "сегодня",
+  "прекрасная",
+  "погода",
+  "и",
+  "мы",
+  "идем",
+  "гулять",
+  "парк",
+  "здравствуйте",
+  "дорогие",
+  "друзья",
+  "рады",
+  "приветствовать",
+  "вас",
+  "на",
+  "нашем",
+  "празднике",
+  "спасибо",
+  "большое",
+  "за",
+  "внимание",
+  "хорошего",
+  "настроения",
+  "привет",
+  "как",
+  "дела",
+  "я",
+  "сказал",
+  "иди",
+  "сюда",
+  "да",
+  "все",
+  "хорошо",
+  "добрый",
+  "день",
+  "уважаемые",
+  "собрались",
+  "здесь",
+  "чтобы",
+  "сказать",
+  "самые",
+  "теплые",
+  "слова",
+  "пусть",
+  "каждый",
+  "приносит",
+  "радость",
+  "удачу",
+  "смотри",
+  "слушай",
+  "улыбайся",
+  "будет",
+  "замечательно",
+  "раз",
+  "два",
+  "три",
+  "четыре",
+  "пять",
+  "начинаем",
+  "играть",
+  "люблю",
+  "смотреть",
+  "кино",
+  "читать",
+  "книги",
+  "слушать",
+  "музыку",
+  "приходите",
+  "почаще",
+  "до",
+  "свидания",
+  "новых",
+  "встреч",
+  "книги",
+  "парк",
+  "нашем",
+  "привет",
+  "книги",
+  "парк",
+  "нашем",
+  "привет",
+  "в",
+  "вдохновение"
+ ],
+ "skipped": [],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "сегодня прекрасная погода и",
+   "tokens": [
+    "сегодня",
+    "прекрасная",
+    "погода",
+    "и"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 9.27,
+     "b": 12.0
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.73,
+   "start_sample": 0,
+   "end_sample": 131040,
+   "timeline_end_sample": 138720,
+   "frame_start": 0,
+   "frame_end": 87,
+   "piece_bounds": [
+    0,
+    131040
+   ]
+  },
+  {
+   "text": "мы идем гулять",
+   "tokens": [
+    "мы",
+    "идем",
+    "гулять"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 12.0,
+     "b": 13.08
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.08,
+   "start_sample": 138720,
+   "end_sample": 190560,
+   "timeline_end_sample": 198240,
+   "frame_start": 87,
+   "frame_end": 124,
+   "piece_bounds": [
+    0,
+    51840
+   ]
+  },
+  {
+   "text": "парк",
+   "tokens": [
+    "парк"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 13.2,
+     "b": 13.74
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.54,
+   "start_sample": 198240,
+   "end_sample": 224160,
+   "timeline_end_sample": 228000,
+   "frame_start": 124,
+   "frame_end": 142,
+   "piece_bounds": [
+    0,
+    25920
+   ]
+  },
+  {
+   "text": "здравствуйте дорогие друзья",
+   "tokens": [
+    "здравствуйте",
+    "дорогие",
+    "друзья"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 14.67,
+     "b": 17.52
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.85,
+   "start_sample": 228000,
+   "end_sample": 364800,
+   "timeline_end_sample": 372480,
+   "frame_start": 142,
+   "frame_end": 233,
+   "piece_bounds": [
+    0,
+    136800
+   ]
+  },
+  {
+   "text": "рады приветствовать вас на",
+   "tokens": [
+    "рады",
+    "приветствовать",
+    "вас",
+    "на"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 18.69,
+     "b": 20.64
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.95,
+   "start_sample": 372480,
+   "end_sample": 466080,
+   "timeline_end_sample": 473760,
+   "frame_start": 233,
+   "frame_end": 296,
+   "piece_bounds": [
+    0,
+    93600
+   ]
+  },
+  {
+   "text": "нашем",
+   "tokens": [
+    "нашем"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 20.64,
+     "b": 21.15
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.51,
+   "start_sample": 473760,
+   "end_sample": 498240,
+   "timeline_end_sample": 502080,
+   "frame_start": 296,
+   "frame_end": 314,
+   "piece_bounds": [
+    0,
+    24480
+   ]
+  },
+  {
+   "text": "празднике",
+   "tokens": [
+    "празднике"
+   ],
+   "kind": "stem(праздник)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 30.66,
+     "b": 31.44
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.78,
+   "start_sample": 502080,
+   "end_sample": 539520,
+   "timeline_end_sample": 543360,
+   "frame_start": 314,
+   "frame_end": 340,
+   "piece_bounds": [
+    0,
+    37440
+   ]
+  },
+  {
+   "text": "спасибо большое за внимание",
+   "tokens": [
+    "спасибо",
+    "большое",
+    "за",
+    "внимание"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 22.98,
+     "b": 25.35
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.37,
+   "start_sample": 543360,
+   "end_sample": 657120,
+   "timeline_end_sample": 664800,
+   "frame_start": 340,
+   "frame_end": 416,
+   "piece_bounds": [
+    0,
+    113760
+   ]
+  },
+  {
+   "text": "хорошего настроения",
+   "tokens": [
+    "хорошего",
+    "настроения"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 25.5,
+     "b": 27.36
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.86,
+   "start_sample": 664800,
+   "end_sample": 754080,
+   "timeline_end_sample": 761760,
+   "frame_start": 416,
+   "frame_end": 476,
+   "piece_bounds": [
+    0,
+    89280
+   ]
+  },
+  {
+   "text": "привет как дела",
+   "tokens": [
+    "привет",
+    "как",
+    "дела"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 0.24,
+     "b": 1.95
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.71,
+   "start_sample": 761760,
+   "end_sample": 843840,
+   "timeline_end_sample": 851520,
+   "frame_start": 476,
+   "frame_end": 532,
+   "piece_bounds": [
+    0,
+    82080
+   ]
+  },
+  {
+   "text": "я сказал иди сюда",
+   "tokens": [
+    "я",
+    "сказал",
+    "иди",
+    "сюда"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 6.72,
+     "b": 8.4
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.68,
+   "start_sample": 851520,
+   "end_sample": 932160,
+   "timeline_end_sample": 939840,
+   "frame_start": 532,
+   "frame_end": 587,
+   "piece_bounds": [
+    0,
+    80640
+   ]
+  },
+  {
+   "text": "да все хорошо",
+   "tokens": [
+    "да",
+    "все",
+    "хорошо"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 6.6,
+     "b": 8.34
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.74,
+   "start_sample": 939840,
+   "end_sample": 1023360,
+   "timeline_end_sample": 1031040,
+   "frame_start": 587,
+   "frame_end": 644,
+   "piece_bounds": [
+    0,
+    83520
+   ]
+  },
+  {
+   "text": "добрый день уважаемые",
+   "tokens": [
+    "добрый",
+    "день",
+    "уважаемые"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 0.0,
+     "b": 2.31
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.31,
+   "start_sample": 1031040,
+   "end_sample": 1141920,
+   "timeline_end_sample": 1149600,
+   "frame_start": 644,
+   "frame_end": 718,
+   "piece_bounds": [
+    0,
+    110880
+   ]
+  },
+  {
+   "text": "собрались здесь чтобы сказать",
+   "tokens": [
+    "собрались",
+    "здесь",
+    "чтобы",
+    "сказать"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 4.83,
+     "b": 7.44
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.61,
+   "start_sample": 1149600,
+   "end_sample": 1274880,
+   "timeline_end_sample": 1282560,
+   "frame_start": 718,
+   "frame_end": 802,
+   "piece_bounds": [
+    0,
+    125280
+   ]
+  },
+  {
+   "text": "самые теплые слова",
+   "tokens": [
+    "самые",
+    "теплые",
+    "слова"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 7.47,
+     "b": 9.21
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.74,
+   "start_sample": 1282560,
+   "end_sample": 1366080,
+   "timeline_end_sample": 1373760,
+   "frame_start": 802,
+   "frame_end": 859,
+   "piece_bounds": [
+    0,
+    83520
+   ]
+  },
+  {
+   "text": "пусть каждый",
+   "tokens": [
+    "пусть",
+    "каждый"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 10.29,
+     "b": 11.25
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 0.96,
+   "start_sample": 1373760,
+   "end_sample": 1419840,
+   "timeline_end_sample": 1427520,
+   "frame_start": 859,
+   "frame_end": 892,
+   "piece_bounds": [
+    0,
+    46080
+   ]
+  },
+  {
+   "text": "приносит радость удачу",
+   "tokens": [
+    "приносит",
+    "радость",
+    "удачу"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 11.61,
+     "b": 13.92
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.31,
+   "start_sample": 1427520,
+   "end_sample": 1538400,
+   "timeline_end_sample": 1546080,
+   "frame_start": 892,
+   "frame_end": 966,
+   "piece_bounds": [
+    0,
+    110880
+   ]
+  },
+  {
+   "text": "смотри слушай",
+   "tokens": [
+    "смотри",
+    "слушай"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 16.08,
+     "b": 17.82
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.74,
+   "start_sample": 1546080,
+   "end_sample": 1629600,
+   "timeline_end_sample": 1637280,
+   "frame_start": 966,
+   "frame_end": 1023,
+   "piece_bounds": [
+    0,
+    83520
+   ]
+  },
+  {
+   "text": "улыбайся",
+   "tokens": [
+    "улыбайся"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 18.03,
+     "b": 18.93
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.9,
+   "start_sample": 1637280,
+   "end_sample": 1680480,
+   "timeline_end_sample": 1684320,
+   "frame_start": 1023,
+   "frame_end": 1053,
+   "piece_bounds": [
+    0,
+    43200
+   ]
+  },
+  {
+   "text": "будет замечательно",
+   "tokens": [
+    "будет",
+    "замечательно"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 20.25,
+     "b": 21.78
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.53,
+   "start_sample": 1684320,
+   "end_sample": 1757760,
+   "timeline_end_sample": 1765440,
+   "frame_start": 1053,
+   "frame_end": 1103,
+   "piece_bounds": [
+    0,
+    73440
+   ]
+  },
+  {
+   "text": "раз два три четыре",
+   "tokens": [
+    "раз",
+    "два",
+    "три",
+    "четыре"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 0.09,
+     "b": 3.09
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 3.0,
+   "start_sample": 1765440,
+   "end_sample": 1909440,
+   "timeline_end_sample": 1917120,
+   "frame_start": 1103,
+   "frame_end": 1198,
+   "piece_bounds": [
+    0,
+    144000
+   ]
+  },
+  {
+   "text": "пять начинаем играть",
+   "tokens": [
+    "пять",
+    "начинаем",
+    "играть"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 3.45,
+     "b": 5.88
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.43,
+   "start_sample": 1917120,
+   "end_sample": 2033760,
+   "timeline_end_sample": 2041440,
+   "frame_start": 1198,
+   "frame_end": 1276,
+   "piece_bounds": [
+    0,
+    116640
+   ]
+  },
+  {
+   "text": "люблю смотреть кино читать",
+   "tokens": [
+    "люблю",
+    "смотреть",
+    "кино",
+    "читать"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 7.11,
+     "b": 9.6
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.49,
+   "start_sample": 2041440,
+   "end_sample": 2160960,
+   "timeline_end_sample": 2168640,
+   "frame_start": 1276,
+   "frame_end": 1355,
+   "piece_bounds": [
+    0,
+    119520
+   ]
+  },
+  {
+   "text": "книги",
+   "tokens": [
+    "книги"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 9.63,
+     "b": 10.11
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.48,
+   "start_sample": 2168640,
+   "end_sample": 2191680,
+   "timeline_end_sample": 2195520,
+   "frame_start": 1355,
+   "frame_end": 1372,
+   "piece_bounds": [
+    0,
+    23040
+   ]
+  },
+  {
+   "text": "слушать музыку",
+   "tokens": [
+    "слушать",
+    "музыку"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 10.23,
+     "b": 11.52
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.29,
+   "start_sample": 2195520,
+   "end_sample": 2257440,
+   "timeline_end_sample": 2265120,
+   "frame_start": 1372,
+   "frame_end": 1416,
+   "piece_bounds": [
+    0,
+    61920
+   ]
+  },
+  {
+   "text": "приходите",
+   "tokens": [
+    "приходите"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 12.63,
+     "b": 13.44
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.81,
+   "start_sample": 2265120,
+   "end_sample": 2304000,
+   "timeline_end_sample": 2307840,
+   "frame_start": 1416,
+   "frame_end": 1442,
+   "piece_bounds": [
+    0,
+    38880
+   ]
+  },
+  {
+   "text": "почаще",
+   "tokens": [
+    "почаще"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 13.86,
+     "b": 14.64
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.78,
+   "start_sample": 2307840,
+   "end_sample": 2345280,
+   "timeline_end_sample": 2349120,
+   "frame_start": 1442,
+   "frame_end": 1468,
+   "piece_bounds": [
+    0,
+    37440
+   ]
+  },
+  {
+   "text": "до свидания",
+   "tokens": [
+    "до",
+    "свидания"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 16.56,
+     "b": 17.7
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.14,
+   "start_sample": 2349120,
+   "end_sample": 2403840,
+   "timeline_end_sample": 2411520,
+   "frame_start": 1468,
+   "frame_end": 1507,
+   "piece_bounds": [
+    0,
+    54720
+   ]
+  },
+  {
+   "text": "новых встреч",
+   "tokens": [
+    "новых",
+    "встреч"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 18.27,
+     "b": 19.41
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.14,
+   "start_sample": 2411520,
+   "end_sample": 2466240,
+   "timeline_end_sample": 2473920,
+   "frame_start": 1507,
+   "frame_end": 1546,
+   "piece_bounds": [
+    0,
+    54720
+   ]
+  },
+  {
+   "text": "книги",
+   "tokens": [
+    "книги"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 9.63,
+     "b": 10.11
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.48,
+   "start_sample": 2473920,
+   "end_sample": 2496960,
+   "timeline_end_sample": 2500800,
+   "frame_start": 1546,
+   "frame_end": 1563,
+   "piece_bounds": [
+    0,
+    23040
+   ]
+  },
+  {
+   "text": "парк",
+   "tokens": [
+    "парк"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 13.2,
+     "b": 13.74
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.54,
+   "start_sample": 2500800,
+   "end_sample": 2526720,
+   "timeline_end_sample": 2530560,
+   "frame_start": 1563,
+   "frame_end": 1582,
+   "piece_bounds": [
+    0,
+    25920
+   ]
+  },
+  {
+   "text": "нашем",
+   "tokens": [
+    "нашем"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 20.64,
+     "b": 21.15
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.51,
+   "start_sample": 2530560,
+   "end_sample": 2555040,
+   "timeline_end_sample": 2558880,
+   "frame_start": 1582,
+   "frame_end": 1599,
+   "piece_bounds": [
+    0,
+    24480
+   ]
+  },
+  {
+   "text": "привет",
+   "tokens": [
+    "привет"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 0.24,
+     "b": 0.84
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.6,
+   "start_sample": 2558880,
+   "end_sample": 2587680,
+   "timeline_end_sample": 2591520,
+   "frame_start": 1599,
+   "frame_end": 1620,
+   "piece_bounds": [
+    0,
+    28800
+   ]
+  },
+  {
+   "text": "книги",
+   "tokens": [
+    "книги"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+     "a": 9.63,
+     "b": 10.11
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.48,
+   "start_sample": 2591520,
+   "end_sample": 2614560,
+   "timeline_end_sample": 2618400,
+   "frame_start": 1620,
+   "frame_end": 1636,
+   "piece_bounds": [
+    0,
+    23040
+   ]
+  },
+  {
+   "text": "парк",
+   "tokens": [
+    "парк"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 13.2,
+     "b": 13.74
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.54,
+   "start_sample": 2618400,
+   "end_sample": 2644320,
+   "timeline_end_sample": 2648160,
+   "frame_start": 1636,
+   "frame_end": 1655,
+   "piece_bounds": [
+    0,
+    25920
+   ]
+  },
+  {
+   "text": "нашем",
+   "tokens": [
+    "нашем"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 20.64,
+     "b": 21.15
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.51,
+   "start_sample": 2648160,
+   "end_sample": 2672640,
+   "timeline_end_sample": 2676480,
+   "frame_start": 1655,
+   "frame_end": 1673,
+   "piece_bounds": [
+    0,
+    24480
+   ]
+  },
+  {
+   "text": "привет",
+   "tokens": [
+    "привет"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 1.2,
+     "b": 1.89
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.69,
+   "start_sample": 2676480,
+   "end_sample": 2709600,
+   "timeline_end_sample": 2713440,
+   "frame_start": 1673,
+   "frame_end": 1696,
+   "piece_bounds": [
+    0,
+    33120
+   ]
+  },
+  {
+   "text": "в",
+   "tokens": [
+    "в"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 13.11,
+     "b": 13.2
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.085,
+   "start_sample": 2713440,
+   "end_sample": 2717520,
+   "timeline_end_sample": 2721360,
+   "frame_start": 1696,
+   "frame_end": 1701,
+   "piece_bounds": [
+    0,
+    4080
+   ]
+  },
+  {
+   "text": "вдохновение",
+   "tokens": [
+    "вдохновение"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 14.04,
+     "b": 15.12
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 1.08,
+   "start_sample": 2721360,
+   "end_sample": 2773200,
+   "timeline_end_sample": 2774400,
+   "frame_start": 1701,
+   "frame_end": 1734,
+   "piece_bounds": [
+    0,
+    51840
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 87,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 9.27,
+    "b": 12.0
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 37,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 12.0,
+    "b": 13.08
+   }
+  },
+  {
+   "item": 2,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 13.2,
+    "b": 13.74
+   }
+  },
+  {
+   "item": 3,
+   "piece": 0,
+   "frames": 91,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 14.67,
+    "b": 17.52
+   }
+  },
+  {
+   "item": 4,
+   "piece": 0,
+   "frames": 63,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 18.69,
+    "b": 20.64
+   }
+  },
+  {
+   "item": 5,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 20.64,
+    "b": 21.15
+   }
+  },
+  {
+   "item": 6,
+   "piece": 0,
+   "frames": 26,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 30.66,
+    "b": 31.44
+   }
+  },
+  {
+   "item": 7,
+   "piece": 0,
+   "frames": 76,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 22.98,
+    "b": 25.35
+   }
+  },
+  {
+   "item": 8,
+   "piece": 0,
+   "frames": 60,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 25.5,
+    "b": 27.36
+   }
+  },
+  {
+   "item": 9,
+   "piece": 0,
+   "frames": 56,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 0.24,
+    "b": 1.95
+   }
+  },
+  {
+   "item": 10,
+   "piece": 0,
+   "frames": 55,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 6.72,
+    "b": 8.4
+   }
+  },
+  {
+   "item": 11,
+   "piece": 0,
+   "frames": 57,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 6.6,
+    "b": 8.34
+   }
+  },
+  {
+   "item": 12,
+   "piece": 0,
+   "frames": 74,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 0.0,
+    "b": 2.31
+   }
+  },
+  {
+   "item": 13,
+   "piece": 0,
+   "frames": 84,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 4.83,
+    "b": 7.44
+   }
+  },
+  {
+   "item": 14,
+   "piece": 0,
+   "frames": 57,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 7.47,
+    "b": 9.21
+   }
+  },
+  {
+   "item": 15,
+   "piece": 0,
+   "frames": 33,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 10.29,
+    "b": 11.25
+   }
+  },
+  {
+   "item": 16,
+   "piece": 0,
+   "frames": 74,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 11.61,
+    "b": 13.92
+   }
+  },
+  {
+   "item": 17,
+   "piece": 0,
+   "frames": 57,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 16.08,
+    "b": 17.82
+   }
+  },
+  {
+   "item": 18,
+   "piece": 0,
+   "frames": 30,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 18.03,
+    "b": 18.93
+   }
+  },
+  {
+   "item": 19,
+   "piece": 0,
+   "frames": 50,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 20.25,
+    "b": 21.78
+   }
+  },
+  {
+   "item": 20,
+   "piece": 0,
+   "frames": 95,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 0.09,
+    "b": 3.09
+   }
+  },
+  {
+   "item": 21,
+   "piece": 0,
+   "frames": 78,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 3.45,
+    "b": 5.88
+   }
+  },
+  {
+   "item": 22,
+   "piece": 0,
+   "frames": 79,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 7.11,
+    "b": 9.6
+   }
+  },
+  {
+   "item": 23,
+   "piece": 0,
+   "frames": 17,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 9.63,
+    "b": 10.11
+   }
+  },
+  {
+   "item": 24,
+   "piece": 0,
+   "frames": 44,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 10.23,
+    "b": 11.52
+   }
+  },
+  {
+   "item": 25,
+   "piece": 0,
+   "frames": 26,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 12.63,
+    "b": 13.44
+   }
+  },
+  {
+   "item": 26,
+   "piece": 0,
+   "frames": 26,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 13.86,
+    "b": 14.64
+   }
+  },
+  {
+   "item": 27,
+   "piece": 0,
+   "frames": 39,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 16.56,
+    "b": 17.7
+   }
+  },
+  {
+   "item": 28,
+   "piece": 0,
+   "frames": 39,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 18.27,
+    "b": 19.41
+   }
+  },
+  {
+   "item": 29,
+   "piece": 0,
+   "frames": 17,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 9.63,
+    "b": 10.11
+   }
+  },
+  {
+   "item": 30,
+   "piece": 0,
+   "frames": 19,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 13.2,
+    "b": 13.74
+   }
+  },
+  {
+   "item": 31,
+   "piece": 0,
+   "frames": 17,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 20.64,
+    "b": 21.15
+   }
+  },
+  {
+   "item": 32,
+   "piece": 0,
+   "frames": 21,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 0.24,
+    "b": 0.84
+   }
+  },
+  {
+   "item": 33,
+   "piece": 0,
+   "frames": 16,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_d.mp4",
+    "a": 9.63,
+    "b": 10.11
+   }
+  },
+  {
+   "item": 34,
+   "piece": 0,
+   "frames": 19,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 13.2,
+    "b": 13.74
+   }
+  },
+  {
+   "item": 35,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 20.64,
+    "b": 21.15
+   }
+  },
+  {
+   "item": 36,
+   "piece": 0,
+   "frames": 23,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 1.2,
+    "b": 1.89
+   }
+  },
+  {
+   "item": 37,
+   "piece": 0,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 13.11,
+    "b": 13.2
+   }
+  },
+  {
+   "item": 38,
+   "piece": 0,
+   "frames": 33,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 14.04,
+    "b": 15.12
+   }
+  }
+ ],
+ "joints": [],
+ "total_frames": 1734,
+ "total_duration": 57.8,
+ "total_audio_samples": 2774400
+}

@@ -1,0 +1,194 @@
+{
+  "msg_dir": "out\\msg_1797915459",
+  "seed": 0,
+  "clips": 3,
+  "subclips": 6,
+  "planned_duration": 1.0666666666666667,
+  "planned_frames": 32,
+  "files": {
+    "result.mp4": true,
+    "audio.wav": true,
+    "master.wav": true,
+    "plan.json": true
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": "16000/533",
+    "nb_frames": 32,
+    "duration": 1.066,
+    "start_time": "0.000000",
+    "time_base": "1/30000",
+    "bit_rate": "2542956"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 1,
+    "duration": 1.066,
+    "start_time": "0.000000",
+    "bit_rate": "196411"
+  },
+  "container": {
+    "duration": 1.066,
+    "size_bytes": 368190
+  },
+  "av": {
+    "end_drift_ms": 0.0,
+    "wav_duration": 1.066667,
+    "planned_vs_wav_ms": 0.0,
+    "end_drift_vs_wav_ms": -0.667,
+    "max_boundary_drift_ms": 13.771,
+    "planned_frames_match": true,
+    "master_lag_samples": 0,
+    "master_lag_ms": 0.0,
+    "master_lag_corr": 0.97947
+  },
+  "loudness": {
+    "result": {
+      "I": -16.1,
+      "LRA": 0.0,
+      "TP": -2.4
+    },
+    "master": {
+      "I": -16.0,
+      "LRA": 0.0,
+      "TP": -2.3
+    }
+  },
+  "clipping": {
+    "result_max_abs": 0.750506,
+    "result_clipped_samples_ge_0.9999": 0,
+    "result_samples": 51200,
+    "wav_max_abs": 0.666107,
+    "wav_clipped_samples_ge_0.9999": 0,
+    "master_max_abs": 0.75,
+    "master_clipped_samples_ge_0.9999": 0,
+    "master_clipped_at_1.0": 0
+  },
+  "clicks": {
+    "n_planned_joints": 3,
+    "premaster_wav": {
+      "n_joints": 3,
+      "max_jump": 0.053894,
+      "max_jump_dbfs": -25.37,
+      "max_ratio": 2.54,
+      "max_ratio_p95": 0.73,
+      "joints": [
+        {
+          "sample": 10223,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.053894,
+          "jump_dbfs": -25.37,
+          "local_median": 0.021179,
+          "ratio": 2.54,
+          "local_p95": 0.074268,
+          "ratio_p95": 0.73,
+          "local_p99": 0.105716,
+          "ratio_p99": 0.51
+        },
+        {
+          "sample": 13221,
+          "item": 0,
+          "piece": 1,
+          "jump": 0.025726,
+          "jump_dbfs": -31.79,
+          "local_median": 0.016724,
+          "ratio": 1.54,
+          "local_p95": 0.156645,
+          "ratio_p95": 0.16,
+          "local_p99": 0.198432,
+          "ratio_p99": 0.13
+        },
+        {
+          "sample": 27658,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.000458,
+          "jump_dbfs": -66.79,
+          "local_median": 0.000381,
+          "ratio": 1.2,
+          "local_p95": 0.002655,
+          "ratio_p95": 0.17,
+          "local_p99": 0.003748,
+          "ratio_p99": 0.12
+        }
+      ]
+    },
+    "result_aac": {
+      "n_joints": 3,
+      "max_jump": 0.105419,
+      "max_jump_dbfs": -19.54,
+      "max_ratio": 2.57,
+      "max_ratio_p95": 0.73,
+      "joints": [
+        {
+          "sample": 10223,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.105419,
+          "jump_dbfs": -19.54,
+          "local_median": 0.040964,
+          "ratio": 2.57,
+          "local_p95": 0.14421,
+          "ratio_p95": 0.73,
+          "local_p99": 0.208394,
+          "ratio_p99": 0.51
+        },
+        {
+          "sample": 13221,
+          "item": 0,
+          "piece": 1,
+          "jump": 0.049482,
+          "jump_dbfs": -26.11,
+          "local_median": 0.032563,
+          "ratio": 1.52,
+          "local_p95": 0.309053,
+          "ratio_p95": 0.16,
+          "local_p99": 0.388764,
+          "ratio_p99": 0.13
+        },
+        {
+          "sample": 27658,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.000774,
+          "jump_dbfs": -62.23,
+          "local_median": 0.000635,
+          "ratio": 1.22,
+          "local_p95": 0.00437,
+          "ratio_p95": 0.18,
+          "local_p99": 0.006126,
+          "ratio_p99": 0.13
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "input_tokens": 3,
+    "planned_tokens": 3,
+    "covered_tokens": 3,
+    "coverage": 1.0,
+    "skipped": []
+  },
+  "asr_roundtrip": {
+    "enabled": true,
+    "expected_words": 3,
+    "recognized_words": 3,
+    "lcs": 3,
+    "match_rate": 1.0,
+    "asr_text": "привет как дела",
+    "expected_not_matched": []
+  },
+  "checks": {
+    "av_end_drift_le_33ms": true,
+    "av_boundary_drift_le_33ms": true,
+    "loudness_i_within_0.5lu": true,
+    "true_peak_le_-1.5dbtp": true,
+    "zero_hard_clipped_samples": true,
+    "splice_joints_clean_premaster": true,
+    "master_audio_aligned": true
+  }
+}

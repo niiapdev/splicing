@@ -1,0 +1,103 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "добро пожаловать все хорошо",
+ "input_tokens": [
+  "добро",
+  "пожаловать",
+  "все",
+  "хорошо"
+ ],
+ "plan_tokens": [
+  "добро",
+  "пожаловать",
+  "все"
+ ],
+ "skipped": [
+  "хорошо"
+ ],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "добро пожаловать",
+   "tokens": [
+    "добро",
+    "пожаловать"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 0.0,
+     "b": 1.11
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.07,
+   "start_sample": 0,
+   "end_sample": 51360,
+   "timeline_end_sample": 59040,
+   "frame_start": 0,
+   "frame_end": 37,
+   "piece_bounds": [
+    0,
+    51360
+   ]
+  },
+  {
+   "text": "все",
+   "tokens": [
+    "все"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 1.92,
+     "b": 2.093
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 0.165,
+   "start_sample": 59040,
+   "end_sample": 66960,
+   "timeline_end_sample": 66960,
+   "frame_start": 37,
+   "frame_end": 42,
+   "piece_bounds": [
+    0,
+    7920
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 37,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 0.0,
+    "b": 1.11
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 1.92,
+    "b": 2.093
+   }
+  }
+ ],
+ "joints": [],
+ "total_frames": 42,
+ "total_duration": 1.4,
+ "total_audio_samples": 67200
+}

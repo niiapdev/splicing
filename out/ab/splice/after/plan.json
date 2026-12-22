@@ -1,0 +1,140 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "всехорошо всехорошо",
+ "input_tokens": [
+  "всехорошо",
+  "всехорошо"
+ ],
+ "plan_tokens": [
+  "всехорошо",
+  "всехорошо"
+ ],
+ "skipped": [],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "всехорошо",
+   "tokens": [
+    "всехорошо"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 7.32,
+     "b": 7.65
+    },
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 7.65,
+     "b": 8.34
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 1.015,
+   "start_sample": 0,
+   "end_sample": 48720,
+   "timeline_end_sample": 52560,
+   "frame_start": 0,
+   "frame_end": 33,
+   "piece_bounds": [
+    0,
+    15720,
+    48720
+   ]
+  },
+  {
+   "text": "всехорошо",
+   "tokens": [
+    "всехорошо"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 11.28,
+     "b": 11.64
+    },
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 11.64,
+     "b": 12.33
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 1.025,
+   "start_sample": 52560,
+   "end_sample": 101760,
+   "timeline_end_sample": 101760,
+   "frame_start": 33,
+   "frame_end": 64,
+   "piece_bounds": [
+    0,
+    16200,
+    49200
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 10,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 7.32,
+    "b": 7.65
+   }
+  },
+  {
+   "item": 0,
+   "piece": 1,
+   "frames": 23,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 7.65,
+    "b": 8.34
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 10,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 11.28,
+    "b": 11.64
+   }
+  },
+  {
+   "item": 1,
+   "piece": 1,
+   "frames": 21,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 11.64,
+    "b": 12.33
+   }
+  }
+ ],
+ "joints": [
+  {
+   "sample": 15720,
+   "item": 0,
+   "piece": 0
+  },
+  {
+   "sample": 68760,
+   "item": 1,
+   "piece": 0
+  }
+ ],
+ "total_frames": 64,
+ "total_duration": 2.1333333333333333,
+ "total_audio_samples": 102400
+}

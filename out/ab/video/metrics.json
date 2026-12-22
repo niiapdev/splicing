@@ -1,0 +1,70 @@
+{
+  "zone": "video_double_encode_loop",
+  "encoding": {
+    "baseline": {
+      "video_encode_passes": 2,
+      "preset_crf": "veryfast crf22 -> medium crf20",
+      "clip_encoder": "veryfast/crf22",
+      "final_encoder": "medium/crf20 + AAC 192k",
+      "final_cmd_inputs_stress": 35,
+      "final_cmd_chars_stress": 2751,
+      "video_bitrate_bps": 9946,
+      "container_bytes": 1339118,
+      "time_base": "1/15360",
+      "clips_start_time_0.033": 15
+    },
+    "fixed": {
+      "video_encode_passes": 1,
+      "preset_crf": "veryfast crf22 -> copy",
+      "clip_encoder": "veryfast/crf22",
+      "final_mux": "concat demuxer -c:v copy + AAC 192k -ar 48000 -ac 1",
+      "final_cmd_inputs_stress": 2,
+      "final_cmd_chars_stress": 170,
+      "video_bitrate_bps": 13855,
+      "container_bytes": 1329638,
+      "time_base": "1/30000",
+      "clips_start_time_0.033": 0
+    },
+    "double_encode_measure": {
+      "ref_bytes": 41067038,
+      "pass1_bytes": 1252589,
+      "pass2_bytes": 1397235,
+      "ssim_pass1_vs_ref": 0.965577,
+      "ssim_pass2_vs_ref": 0.965067,
+      "psnr_pass2_vs_pass1_db": 51.817193,
+      "size_growth_pass2_pct": 11.5
+    },
+    "single_pass_proof": {
+      "result_frames": 1659,
+      "concat_clip_frames": 1659,
+      "frames_bit_exact": 1659,
+      "equal": true
+    }
+  },
+  "loop_vs_tpad": {
+    "source": "19427324005040.mp4",
+    "seek_s": 29.5,
+    "target_frames": 90,
+    "baseline": {
+      "command": "-ss 29.5 -stream_loop -1 -i src -t 3.0 (veryfast crf22)",
+      "nb_frames": 89,
+      "start_time": "0.033000",
+      "duration": 2.966667,
+      "scene_changes": [
+        0.633,
+        1.5,
+        1.867,
+        2.1,
+        2.767
+      ]
+    },
+    "fixed": {
+      "command": "render_video_item: -ss 29.5 -t segdur -i src + tpad=stop_mode=clone,trim=end_frame=90",
+      "nb_frames": 90,
+      "start_time": "0.000000",
+      "duration": 3.0,
+      "scene_changes": []
+    },
+    "contact_sheet": "loop_jump_contact_sheet.png"
+  }
+}

@@ -1,0 +1,159 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "привет как дела я сказал иди сюда да да все хорошо",
+ "input_tokens": [
+  "привет",
+  "как",
+  "дела",
+  "я",
+  "сказал",
+  "иди",
+  "сюда",
+  "да",
+  "да",
+  "все",
+  "хорошо"
+ ],
+ "plan_tokens": [
+  "привет",
+  "как",
+  "дела",
+  "я",
+  "сказал",
+  "иди",
+  "сюда",
+  "да",
+  "да",
+  "все",
+  "хорошо"
+ ],
+ "skipped": [],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "привет как дела",
+   "tokens": [
+    "привет",
+    "как",
+    "дела"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 0.24,
+     "b": 1.95
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.71,
+   "start_sample": 0,
+   "end_sample": 82080,
+   "timeline_end_sample": 89760,
+   "frame_start": 0,
+   "frame_end": 56,
+   "piece_bounds": [
+    0,
+    82080
+   ]
+  },
+  {
+   "text": "я сказал иди сюда",
+   "tokens": [
+    "я",
+    "сказал",
+    "иди",
+    "сюда"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+     "a": 6.72,
+     "b": 8.4
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.68,
+   "start_sample": 89760,
+   "end_sample": 170400,
+   "timeline_end_sample": 178080,
+   "frame_start": 56,
+   "frame_end": 111,
+   "piece_bounds": [
+    0,
+    80640
+   ]
+  },
+  {
+   "text": "да да все хорошо",
+   "tokens": [
+    "да",
+    "да",
+    "все",
+    "хорошо"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 5.88,
+     "b": 8.34
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 2.46,
+   "start_sample": 178080,
+   "end_sample": 296160,
+   "timeline_end_sample": 296160,
+   "frame_start": 111,
+   "frame_end": 186,
+   "piece_bounds": [
+    0,
+    118080
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 56,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 0.24,
+    "b": 1.95
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 55,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_b.mp4",
+    "a": 6.72,
+    "b": 8.4
+   }
+  },
+  {
+   "item": 2,
+   "piece": 0,
+   "frames": 75,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 5.88,
+    "b": 8.34
+   }
+  }
+ ],
+ "joints": [],
+ "total_frames": 186,
+ "total_duration": 6.2,
+ "total_audio_samples": 297600
+}

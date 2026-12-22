@@ -1,0 +1,97 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "в вдохновение",
+ "input_tokens": [
+  "в",
+  "вдохновение"
+ ],
+ "plan_tokens": [
+  "в",
+  "вдохновение"
+ ],
+ "skipped": [],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "в",
+   "tokens": [
+    "в"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+     "a": 13.11,
+     "b": 13.2
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.085,
+   "start_sample": 0,
+   "end_sample": 4080,
+   "timeline_end_sample": 7920,
+   "frame_start": 0,
+   "frame_end": 5,
+   "piece_bounds": [
+    0,
+    4080
+   ]
+  },
+  {
+   "text": "вдохновение",
+   "tokens": [
+    "вдохновение"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+     "a": 14.04,
+     "b": 15.12
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 1.08,
+   "start_sample": 7920,
+   "end_sample": 59760,
+   "timeline_end_sample": 60800,
+   "frame_start": 5,
+   "frame_end": 38,
+   "piece_bounds": [
+    0,
+    51840
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_a.mp4",
+    "a": 13.11,
+    "b": 13.2
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 33,
+   "seg": {
+    "file": "D:\\splicing\\out\\qc\\sandbox\\tts_c.mp4",
+    "a": 14.04,
+    "b": 15.12
+   }
+  }
+ ],
+ "joints": [],
+ "total_frames": 38,
+ "total_duration": 1.2666666666666666,
+ "total_audio_samples": 60800
+}

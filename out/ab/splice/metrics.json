@@ -1,0 +1,100 @@
+{
+  "zone": "splice_click",
+  "text": "всехорошо всехорошо",
+  "baseline": {
+    "n_joints": 2,
+    "max_jump": 0.048248,
+    "max_jump_dbfs": -26.33,
+    "max_ratio_med": 12.16,
+    "max_ratio_p95": 2.29,
+    "joints": [
+      {
+        "sample": 12960,
+        "item": 0,
+        "piece": 0,
+        "jump": 0.048248,
+        "jump_dbfs": -26.33,
+        "local_median": 0.003967,
+        "ratio": 12.16,
+        "local_p95": 0.021107,
+        "ratio_p95": 2.29,
+        "local_p99": 0.041559,
+        "ratio_p99": 1.16
+      },
+      {
+        "sample": 57794,
+        "item": 1,
+        "piece": 0,
+        "jump": 0.00058,
+        "jump_dbfs": -64.73,
+        "local_median": 0.003632,
+        "ratio": 0.16,
+        "local_p95": 0.010779,
+        "ratio_p95": 0.05,
+        "local_p99": 0.013925,
+        "ratio_p99": 0.04
+      }
+    ],
+    "asr_text": "все хорошо все хорошо",
+    "pieces": [
+      [
+        "19427324005040.mp4:13.830-14.100 («все», ориг.)",
+        "tts_a.mp4:7.745-8.340 («хорошо» TTS)"
+      ],
+      [
+        "tts_b.mp4:11.280-11.640 («все» TTS)",
+        "tts_c.mp4:22.860-23.550 («хорошо» TTS)"
+      ]
+    ],
+    "audio_sr": 48000,
+    "n_subclips": 2
+  },
+  "fixed": {
+    "n_joints": 2,
+    "max_jump": 0.014008,
+    "max_jump_dbfs": -37.07,
+    "max_ratio_med": 1.49,
+    "max_ratio_p95": 0.66,
+    "joints": [
+      {
+        "sample": 15720,
+        "item": 0,
+        "piece": 0,
+        "jump": 0.014008,
+        "jump_dbfs": -37.07,
+        "local_median": 0.009399,
+        "ratio": 1.49,
+        "local_p95": 0.021333,
+        "ratio_p95": 0.66,
+        "local_p99": 0.024337,
+        "ratio_p99": 0.58
+      },
+      {
+        "sample": 68760,
+        "item": 1,
+        "piece": 0,
+        "jump": 0.002136,
+        "jump_dbfs": -53.41,
+        "local_median": 0.004578,
+        "ratio": 0.47,
+        "local_p95": 0.011597,
+        "ratio_p95": 0.18,
+        "local_p99": 0.014779,
+        "ratio_p99": 0.14
+      }
+    ],
+    "asr_text": "все хорошо все хорошо",
+    "pieces": [
+      [
+        "tts_a.mp4:7.320-7.650",
+        "tts_a.mp4:7.650-8.340"
+      ],
+      [
+        "tts_b.mp4:11.280-11.640",
+        "tts_b.mp4:11.640-12.330"
+      ]
+    ],
+    "audio_sr": 48000,
+    "n_subclips": 4
+  }
+}

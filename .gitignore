@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Временные промежуточные файлы аудита (нужны только на исходной машине)
+out/audit/tmp/
+out/audit/tmp2/
+
+# Дубликат модели Vosk в песочнице baseline (основная модель в корне репо)
+out/baseline/sandbox/vosk-model-small-ru-0.22/
+
+# ОС / редакторы
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/

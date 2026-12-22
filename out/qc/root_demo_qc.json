@@ -1,0 +1,334 @@
+{
+  "msg_dir": "out\\msg_1797833990",
+  "seed": 0,
+  "clips": 6,
+  "subclips": 14,
+  "planned_duration": 2.7333333333333334,
+  "planned_frames": 82,
+  "files": {
+    "result.mp4": true,
+    "audio.wav": true,
+    "master.wav": true,
+    "plan.json": true
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": "82000/2731",
+    "nb_frames": 82,
+    "duration": 2.731,
+    "start_time": "0.000000",
+    "time_base": "1/30000",
+    "bit_rate": "2181099"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 1,
+    "duration": 2.733,
+    "start_time": "0.000000",
+    "bit_rate": "205937"
+  },
+  "container": {
+    "duration": 2.733,
+    "size_bytes": 819981
+  },
+  "av": {
+    "end_drift_ms": -2.0,
+    "wav_duration": 2.733333,
+    "planned_vs_wav_ms": 0.0,
+    "end_drift_vs_wav_ms": -2.333,
+    "max_boundary_drift_ms": 13.771,
+    "planned_frames_match": true,
+    "master_lag_samples": 0,
+    "master_lag_ms": 0.0,
+    "master_lag_corr": 1.0
+  },
+  "loudness": {
+    "result": {
+      "I": -16.0,
+      "LRA": 0.0,
+      "TP": -2.3
+    },
+    "master": {
+      "I": -16.0,
+      "LRA": 0.0,
+      "TP": -2.3
+    }
+  },
+  "clipping": {
+    "result_max_abs": 0.750905,
+    "result_clipped_samples_ge_0.9999": 0,
+    "result_samples": 132096,
+    "wav_max_abs": 0.666107,
+    "wav_clipped_samples_ge_0.9999": 0,
+    "master_max_abs": 0.75,
+    "master_clipped_samples_ge_0.9999": 0,
+    "master_clipped_at_1.0": 0
+  },
+  "clicks": {
+    "n_planned_joints": 8,
+    "premaster_wav": {
+      "n_joints": 8,
+      "max_jump": 0.053894,
+      "max_jump_dbfs": -25.37,
+      "max_ratio": 5.79,
+      "max_ratio_p95": 0.98,
+      "joints": [
+        {
+          "sample": 10223,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.053894,
+          "jump_dbfs": -25.37,
+          "local_median": 0.021179,
+          "ratio": 2.54,
+          "local_p95": 0.074268,
+          "ratio_p95": 0.73,
+          "local_p99": 0.105716,
+          "ratio_p99": 0.51
+        },
+        {
+          "sample": 13221,
+          "item": 0,
+          "piece": 1,
+          "jump": 0.025726,
+          "jump_dbfs": -31.79,
+          "local_median": 0.016724,
+          "ratio": 1.54,
+          "local_p95": 0.156645,
+          "ratio_p95": 0.16,
+          "local_p99": 0.198432,
+          "ratio_p99": 0.13
+        },
+        {
+          "sample": 27658,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.000458,
+          "jump_dbfs": -66.79,
+          "local_median": 0.000381,
+          "ratio": 1.2,
+          "local_p95": 0.002655,
+          "ratio_p95": 0.17,
+          "local_p99": 0.003748,
+          "ratio_p99": 0.12
+        },
+        {
+          "sample": 62293,
+          "item": 3,
+          "piece": 0,
+          "jump": 0.007294,
+          "jump_dbfs": -42.74,
+          "local_median": 0.013779,
+          "ratio": 0.53,
+          "local_p95": 0.058807,
+          "ratio_p95": 0.12,
+          "local_p99": 0.099554,
+          "ratio_p99": 0.07
+        },
+        {
+          "sample": 71052,
+          "item": 3,
+          "piece": 1,
+          "jump": 0.001526,
+          "jump_dbfs": -56.33,
+          "local_median": 0.01207,
+          "ratio": 0.13,
+          "local_p95": 0.094582,
+          "ratio_p95": 0.02,
+          "local_p99": 0.146967,
+          "ratio_p99": 0.01
+        },
+        {
+          "sample": 79424,
+          "item": 3,
+          "piece": 2,
+          "jump": 0.005951,
+          "jump_dbfs": -44.51,
+          "local_median": 0.005463,
+          "ratio": 1.09,
+          "local_p95": 0.027837,
+          "ratio_p95": 0.21,
+          "local_p99": 0.044025,
+          "ratio_p99": 0.14
+        },
+        {
+          "sample": 105523,
+          "item": 4,
+          "piece": 0,
+          "jump": 0.034485,
+          "jump_dbfs": -29.25,
+          "local_median": 0.005951,
+          "ratio": 5.79,
+          "local_p95": 0.035138,
+          "ratio_p95": 0.98,
+          "local_p99": 0.061225,
+          "ratio_p99": 0.56
+        },
+        {
+          "sample": 114281,
+          "item": 4,
+          "piece": 1,
+          "jump": 0.002655,
+          "jump_dbfs": -51.52,
+          "local_median": 0.001312,
+          "ratio": 2.02,
+          "local_p95": 0.005739,
+          "ratio_p95": 0.46,
+          "local_p99": 0.013623,
+          "ratio_p99": 0.19
+        }
+      ]
+    },
+    "result_aac": {
+      "n_joints": 8,
+      "max_jump": 0.096031,
+      "max_jump_dbfs": -20.35,
+      "max_ratio": 5.86,
+      "max_ratio_p95": 0.98,
+      "joints": [
+        {
+          "sample": 10223,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.096031,
+          "jump_dbfs": -20.35,
+          "local_median": 0.03693,
+          "ratio": 2.6,
+          "local_p95": 0.131582,
+          "ratio_p95": 0.73,
+          "local_p99": 0.185672,
+          "ratio_p99": 0.52
+        },
+        {
+          "sample": 13221,
+          "item": 0,
+          "piece": 1,
+          "jump": 0.047083,
+          "jump_dbfs": -26.54,
+          "local_median": 0.028256,
+          "ratio": 1.67,
+          "local_p95": 0.275394,
+          "ratio_p95": 0.17,
+          "local_p99": 0.347424,
+          "ratio_p99": 0.14
+        },
+        {
+          "sample": 27658,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.000713,
+          "jump_dbfs": -62.94,
+          "local_median": 0.000582,
+          "ratio": 1.23,
+          "local_p95": 0.003924,
+          "ratio_p95": 0.18,
+          "local_p99": 0.005655,
+          "ratio_p99": 0.13
+        },
+        {
+          "sample": 62293,
+          "item": 3,
+          "piece": 0,
+          "jump": 0.01152,
+          "jump_dbfs": -38.77,
+          "local_median": 0.020545,
+          "ratio": 0.56,
+          "local_p95": 0.089999,
+          "ratio_p95": 0.13,
+          "local_p99": 0.14851,
+          "ratio_p99": 0.08
+        },
+        {
+          "sample": 71052,
+          "item": 3,
+          "piece": 1,
+          "jump": 0.00484,
+          "jump_dbfs": -46.3,
+          "local_median": 0.021541,
+          "ratio": 0.22,
+          "local_p95": 0.164285,
+          "ratio_p95": 0.03,
+          "local_p99": 0.256171,
+          "ratio_p99": 0.02
+        },
+        {
+          "sample": 79424,
+          "item": 3,
+          "piece": 2,
+          "jump": 0.011022,
+          "jump_dbfs": -39.15,
+          "local_median": 0.009593,
+          "ratio": 1.15,
+          "local_p95": 0.048409,
+          "ratio_p95": 0.23,
+          "local_p99": 0.076992,
+          "ratio_p99": 0.14
+        },
+        {
+          "sample": 105523,
+          "item": 4,
+          "piece": 0,
+          "jump": 0.060625,
+          "jump_dbfs": -24.35,
+          "local_median": 0.010343,
+          "ratio": 5.86,
+          "local_p95": 0.061729,
+          "ratio_p95": 0.98,
+          "local_p99": 0.107689,
+          "ratio_p99": 0.56
+        },
+        {
+          "sample": 114281,
+          "item": 4,
+          "piece": 1,
+          "jump": 0.004577,
+          "jump_dbfs": -46.79,
+          "local_median": 0.002278,
+          "ratio": 2.01,
+          "local_p95": 0.009952,
+          "ratio_p95": 0.46,
+          "local_p99": 0.023786,
+          "ratio_p99": 0.19
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "input_tokens": 11,
+    "planned_tokens": 6,
+    "covered_tokens": 6,
+    "coverage": 0.5455,
+    "skipped": [
+      "я",
+      "сюда",
+      "да",
+      "да",
+      "хорошо"
+    ]
+  },
+  "asr_roundtrip": {
+    "enabled": true,
+    "expected_words": 6,
+    "recognized_words": 5,
+    "lcs": 3,
+    "match_rate": 0.5,
+    "asr_text": "привет как дела и люди",
+    "expected_not_matched": [
+      "сказал",
+      "иди",
+      "все"
+    ]
+  },
+  "checks": {
+    "av_end_drift_le_33ms": true,
+    "av_boundary_drift_le_33ms": true,
+    "loudness_i_within_0.5lu": true,
+    "true_peak_le_-1.5dbtp": true,
+    "zero_hard_clipped_samples": true,
+    "splice_joints_clean_premaster": true,
+    "master_audio_aligned": true
+  }
+}

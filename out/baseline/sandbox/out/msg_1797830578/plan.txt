@@ -1,0 +1,6 @@
+splice×2	всехорошо	2
+  13.830	14.100	D:\splicing\out\baseline\sandbox\19427324005040.mp4
+  7.745	8.340	D:\splicing\out\baseline\sandbox\tts_a.mp4
+splice×2	всехорошо	2
+  11.280	11.640	D:\splicing\out\baseline\sandbox\tts_b.mp4
+  22.860	23.550	D:\splicing\out\baseline\sandbox\tts_c.mp4

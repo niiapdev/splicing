@@ -1,0 +1,199 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "привет как дела",
+ "input_tokens": [
+  "привет",
+  "как",
+  "дела"
+ ],
+ "plan_tokens": [
+  "привет",
+  "как",
+  "дела"
+ ],
+ "skipped": [],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "привет",
+   "tokens": [
+    "привет"
+   ],
+   "kind": "splice×3",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 28.92,
+     "b": 29.18
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 13.83,
+     "b": 13.897
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 14.93,
+     "b": 15.03
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.372896,
+   "start_sample": 0,
+   "end_sample": 17899,
+   "timeline_end_sample": 21739,
+   "frame_start": 0,
+   "frame_end": 14,
+   "piece_bounds": [
+    0,
+    10223,
+    13221,
+    17899
+   ]
+  },
+  {
+   "text": "как",
+   "tokens": [
+    "как"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 23.814,
+     "b": 23.94
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 16.89,
+     "b": 17.01
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.200813,
+   "start_sample": 21739,
+   "end_sample": 31378,
+   "timeline_end_sample": 35218,
+   "frame_start": 14,
+   "frame_end": 22,
+   "piece_bounds": [
+    0,
+    5919,
+    9639
+   ]
+  },
+  {
+   "text": "дела",
+   "tokens": [
+    "дела"
+   ],
+   "kind": "splice×1",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 9.95,
+     "b": 10.263
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 0.31,
+   "start_sample": 35218,
+   "end_sample": 50098,
+   "timeline_end_sample": 51200,
+   "frame_start": 22,
+   "frame_end": 32,
+   "piece_bounds": [
+    0,
+    14880
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 28.92,
+    "b": 29.18
+   }
+  },
+  {
+   "item": 0,
+   "piece": 1,
+   "frames": 2,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 13.83,
+    "b": 13.897
+   }
+  },
+  {
+   "item": 0,
+   "piece": 2,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 14.93,
+    "b": 15.03
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 3,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 23.814,
+    "b": 23.94
+   }
+  },
+  {
+   "item": 1,
+   "piece": 1,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 16.89,
+    "b": 17.01
+   }
+  },
+  {
+   "item": 2,
+   "piece": 0,
+   "frames": 10,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 9.95,
+    "b": 10.263
+   }
+  }
+ ],
+ "joints": [
+  {
+   "sample": 10223,
+   "item": 0,
+   "piece": 0
+  },
+  {
+   "sample": 13221,
+   "item": 0,
+   "piece": 1
+  },
+  {
+   "sample": 27658,
+   "item": 1,
+   "piece": 0
+  }
+ ],
+ "total_frames": 32,
+ "total_duration": 1.0666666666666667,
+ "total_audio_samples": 51200
+}

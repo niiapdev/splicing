@@ -1,0 +1,413 @@
+{
+  "zone": "sync_stress_79_tokens",
+  "baseline": {
+    "clips": 34,
+    "video_frames": 1615,
+    "video_duration_s": 53.833333,
+    "audio_duration_s": 53.828,
+    "wav_duration_s": 54.032521,
+    "audio_sr": 96000,
+    "max_abs_drift_ms": 260.521,
+    "end_drift_ms": -199.19,
+    "clips_start_time_0.033": 15,
+    "container_duration_s": 53.833333
+  },
+  "fixed": {
+    "clips": 35,
+    "subclips": 35,
+    "video_frames": 1659,
+    "video_duration_s": 55.3,
+    "audio_duration_s": 55.3,
+    "wav_duration_s": 55.3,
+    "audio_sr": 48000,
+    "max_abs_drift_ms": 16.667,
+    "end_drift_ms": 0.0,
+    "planned_frames_match": true,
+    "clips_start_time_0.033": 0,
+    "container_duration_s": 55.3
+  },
+  "clip_sequence_fixed": [
+    {
+      "clip": 1,
+      "text": "сегодня прекрасная погода и",
+      "drift_end_ms": 10.0,
+      "drift_start_ms": 0.0
+    },
+    {
+      "clip": 2,
+      "text": "мы идем гулять",
+      "drift_end_ms": 3.33,
+      "drift_start_ms": 10.0
+    },
+    {
+      "clip": 3,
+      "text": "парк",
+      "drift_end_ms": -16.67,
+      "drift_start_ms": 3.33
+    },
+    {
+      "clip": 4,
+      "text": "здравствуйте дорогие друзья",
+      "drift_end_ms": 6.67,
+      "drift_start_ms": -16.67
+    },
+    {
+      "clip": 5,
+      "text": "рады приветствовать вас на",
+      "drift_end_ms": -3.33,
+      "drift_start_ms": 6.67
+    },
+    {
+      "clip": 6,
+      "text": "нашем",
+      "drift_end_ms": 6.67,
+      "drift_start_ms": -3.33
+    },
+    {
+      "clip": 7,
+      "text": "празднике",
+      "drift_end_ms": 13.33,
+      "drift_start_ms": 6.67
+    },
+    {
+      "clip": 8,
+      "text": "спасибо большое за внимание",
+      "drift_end_ms": 16.67,
+      "drift_start_ms": 13.33
+    },
+    {
+      "clip": 9,
+      "text": "хорошего настроения",
+      "drift_end_ms": -3.33,
+      "drift_start_ms": 16.67
+    },
+    {
+      "clip": 10,
+      "text": "привет как дела",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -3.33
+    },
+    {
+      "clip": 11,
+      "text": "я сказал иди сюда",
+      "drift_end_ms": -13.33,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 12,
+      "text": "да все хорошо",
+      "drift_end_ms": -13.33,
+      "drift_start_ms": -13.33
+    },
+    {
+      "clip": 13,
+      "text": "добрый день уважаемые",
+      "drift_end_ms": -16.67,
+      "drift_start_ms": -13.33
+    },
+    {
+      "clip": 14,
+      "text": "собрались здесь чтобы сказать",
+      "drift_end_ms": 13.33,
+      "drift_start_ms": -16.67
+    },
+    {
+      "clip": 15,
+      "text": "самые теплые слова",
+      "drift_end_ms": 13.33,
+      "drift_start_ms": 13.33
+    },
+    {
+      "clip": 16,
+      "text": "пусть каждый",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": 13.33
+    },
+    {
+      "clip": 17,
+      "text": "приносит радость удачу",
+      "drift_end_ms": -10.0,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 18,
+      "text": "смотри слушай",
+      "drift_end_ms": -10.0,
+      "drift_start_ms": -10.0
+    },
+    {
+      "clip": 19,
+      "text": "улыбайся",
+      "drift_end_ms": 10.0,
+      "drift_start_ms": -10.0
+    },
+    {
+      "clip": 20,
+      "text": "будет замечательно",
+      "drift_end_ms": -13.33,
+      "drift_start_ms": 10.0
+    },
+    {
+      "clip": 21,
+      "text": "раз два три четыре",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -13.33
+    },
+    {
+      "clip": 22,
+      "text": "пять начинаем играть",
+      "drift_end_ms": 3.33,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 23,
+      "text": "люблю смотреть кино читать",
+      "drift_end_ms": -13.33,
+      "drift_start_ms": 3.33
+    },
+    {
+      "clip": 24,
+      "text": "книги",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -13.33
+    },
+    {
+      "clip": 25,
+      "text": "слушать музыку",
+      "drift_end_ms": 10.0,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 26,
+      "text": "приходите",
+      "drift_end_ms": -13.33,
+      "drift_start_ms": 10.0
+    },
+    {
+      "clip": 27,
+      "text": "почаще",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -13.33
+    },
+    {
+      "clip": 28,
+      "text": "до свидания",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 29,
+      "text": "новых встреч",
+      "drift_end_ms": -6.67,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 30,
+      "text": "книги",
+      "drift_end_ms": 0.0,
+      "drift_start_ms": -6.67
+    },
+    {
+      "clip": 31,
+      "text": "парк",
+      "drift_end_ms": 13.33,
+      "drift_start_ms": 0.0
+    },
+    {
+      "clip": 32,
+      "text": "привет",
+      "drift_end_ms": 10.0,
+      "drift_start_ms": 13.33
+    },
+    {
+      "clip": 33,
+      "text": "книги",
+      "drift_end_ms": 16.67,
+      "drift_start_ms": 10.0
+    },
+    {
+      "clip": 34,
+      "text": "парк",
+      "drift_end_ms": -3.33,
+      "drift_start_ms": 16.67
+    },
+    {
+      "clip": 35,
+      "text": "привет",
+      "drift_end_ms": 0.0,
+      "drift_start_ms": -3.33
+    }
+  ],
+  "clip_sequence_baseline": [
+    {
+      "clip": 1,
+      "text": "сегодня прекрасная погода и",
+      "drift_ms": -17.6
+    },
+    {
+      "clip": 2,
+      "text": "мы идем гулять парк",
+      "drift_ms": -5.77
+    },
+    {
+      "clip": 3,
+      "text": "здравствуйте дорогие друзья",
+      "drift_ms": -16.6
+    },
+    {
+      "clip": 4,
+      "text": "рады приветствовать вас на",
+      "drift_ms": -26.6
+    },
+    {
+      "clip": 5,
+      "text": "нашем",
+      "drift_ms": -41.02
+    },
+    {
+      "clip": 6,
+      "text": "празднике",
+      "drift_ms": -54.46
+    },
+    {
+      "clip": 7,
+      "text": "спасибо большое за внимание",
+      "drift_ms": -82.69
+    },
+    {
+      "clip": 8,
+      "text": "хорошего настроения",
+      "drift_ms": -70.94
+    },
+    {
+      "clip": 9,
+      "text": "привет как дела",
+      "drift_ms": -83.13
+    },
+    {
+      "clip": 10,
+      "text": "я сказал иди сюда",
+      "drift_ms": -99.35
+    },
+    {
+      "clip": 11,
+      "text": "да все хорошо",
+      "drift_ms": -111.04
+    },
+    {
+      "clip": 12,
+      "text": "добрый день уважаемые",
+      "drift_ms": -117.33
+    },
+    {
+      "clip": 13,
+      "text": "собрались здесь чтобы сказать",
+      "drift_ms": -131.19
+    },
+    {
+      "clip": 14,
+      "text": "самые теплые слова",
+      "drift_ms": -151.35
+    },
+    {
+      "clip": 15,
+      "text": "пусть каждый",
+      "drift_ms": -163.85
+    },
+    {
+      "clip": 16,
+      "text": "приносит радость удачу",
+      "drift_ms": -168.71
+    },
+    {
+      "clip": 17,
+      "text": "смотри слушай",
+      "drift_ms": -197.88
+    },
+    {
+      "clip": 18,
+      "text": "улыбайся",
+      "drift_ms": -191.75
+    },
+    {
+      "clip": 19,
+      "text": "будет замечательно",
+      "drift_ms": -211.67
+    },
+    {
+      "clip": 20,
+      "text": "раз два три четыре",
+      "drift_ms": -208.48
+    },
+    {
+      "clip": 21,
+      "text": "пять начинаем играть",
+      "drift_ms": -240.85
+    },
+    {
+      "clip": 22,
+      "text": "люблю смотреть кино читать",
+      "drift_ms": -252.17
+    },
+    {
+      "clip": 23,
+      "text": "книги",
+      "drift_ms": -240.87
+    },
+    {
+      "clip": 24,
+      "text": "слушать музыку",
+      "drift_ms": -228.12
+    },
+    {
+      "clip": 25,
+      "text": "приходите",
+      "drift_ms": -221.56
+    },
+    {
+      "clip": 26,
+      "text": "почаще",
+      "drift_ms": -218.25
+    },
+    {
+      "clip": 27,
+      "text": "до свидания",
+      "drift_ms": -230.29
+    },
+    {
+      "clip": 28,
+      "text": "новых встреч",
+      "drift_ms": -260.52
+    },
+    {
+      "clip": 29,
+      "text": "книги",
+      "drift_ms": -249.23
+    },
+    {
+      "clip": 30,
+      "text": "парк",
+      "drift_ms": -260.21
+    },
+    {
+      "clip": 31,
+      "text": "привет",
+      "drift_ms": -249.5
+    },
+    {
+      "clip": 32,
+      "text": "книги",
+      "drift_ms": -238.21
+    },
+    {
+      "clip": 33,
+      "text": "парк",
+      "drift_ms": -249.19
+    },
+    {
+      "clip": 34,
+      "text": "привет",
+      "drift_ms": -199.19
+    }
+  ]
+}

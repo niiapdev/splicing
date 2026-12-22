@@ -1,0 +1,434 @@
+{
+  "msg_dir": "D:\\splicing\\out\\baseline\\sandbox\\out\\msg_1797833180",
+  "files": [
+    "audio.wav",
+    "plan.txt",
+    "result.mp4",
+    "v0000.mp4",
+    "v0001.mp4",
+    "v0002.mp4",
+    "v0003.mp4",
+    "v0004.mp4",
+    "v0005.mp4",
+    "v0006.mp4",
+    "v0007.mp4",
+    "v0008.mp4",
+    "v0009.mp4",
+    "v0010.mp4",
+    "v0011.mp4",
+    "v0012.mp4",
+    "v0013.mp4",
+    "v0014.mp4",
+    "v0015.mp4",
+    "v0016.mp4",
+    "v0017.mp4",
+    "v0018.mp4",
+    "v0019.mp4",
+    "v0020.mp4",
+    "v0021.mp4",
+    "v0022.mp4",
+    "v0023.mp4",
+    "v0024.mp4",
+    "v0025.mp4",
+    "v0026.mp4",
+    "v0027.mp4",
+    "v0028.mp4",
+    "v0029.mp4",
+    "v0030.mp4",
+    "v0031.mp4",
+    "v0032.mp4",
+    "v0033.mp4"
+  ],
+  "video": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "time_base": "1/15360",
+    "start_time": "0.000000",
+    "duration": "53.833333",
+    "nb_frames": "1615",
+    "bit_rate": "9946"
+  },
+  "audio": {
+    "codec_name": "aac",
+    "sample_rate": "96000",
+    "channels": 1,
+    "start_time": "0.000000",
+    "duration": "53.828000",
+    "bit_rate": "180307"
+  },
+  "container": {
+    "duration": 53.833333,
+    "size_bytes": 1339118
+  },
+  "loudness": {
+    "result": {
+      "I": -16.7,
+      "LRA": 1.5,
+      "TP": -1.3
+    },
+    "master": null
+  },
+  "clipping": {
+    "result_max_abs": 0.85699,
+    "result_samples": 5160960,
+    "result_clipped_samples_ge_0.9999": 0,
+    "result_clipped_samples_ge_0.999": 0,
+    "wav_max_abs": 0.77475,
+    "wav_clipped_samples_ge_0.9999": 0,
+    "wav_samples": 2593561,
+    "wav_sr": 48000,
+    "wav_duration": 54.032521,
+    "wav_exact_int16_max": 25387
+  },
+  "asr_roundtrip": {
+    "enabled": true,
+    "expected_words": 79,
+    "recognized_words": 83,
+    "lcs": 76,
+    "match_rate": 0.962,
+    "asr_text": "сегодня прекрасная погода и мы идем гулять в парк здравствуйте дорогие друзья рады приветствовать вас на нашем праздники спасибо большое за внимание к хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбаясь все будет замечательно раз два три четыре пять начинаем мы играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк привет книги парк при",
+    "expected_not_matched": [
+      "празднике",
+      "улыбайся",
+      "привет"
+    ]
+  },
+  "coverage": {
+    "input_tokens": 79,
+    "planned_tokens": 79,
+    "covered_tokens": 79,
+    "coverage": 1.0,
+    "items": 34,
+    "skipped": []
+  },
+  "drift": {
+    "max_abs_drift_ms": 260.521,
+    "worst_drift_ms": -260.521,
+    "end_drift_ms": -199.19,
+    "clips_with_start_time_gt0": 15,
+    "n_clips": 34,
+    "sum_audio_items": 49.6325,
+    "series": [
+      {
+        "clip": 1,
+        "text": "сегодня прекрасная погода и",
+        "frames": 85,
+        "start_time": 0.033,
+        "vid_end": 2.8333,
+        "aud_end": 2.8509,
+        "drift_ms": -17.6
+      },
+      {
+        "clip": 2,
+        "text": "мы идем гулять парк",
+        "frames": 56,
+        "start_time": 0.0,
+        "vid_end": 4.7,
+        "aud_end": 4.7058,
+        "drift_ms": -5.77
+      },
+      {
+        "clip": 3,
+        "text": "здравствуйте дорогие друзья",
+        "frames": 89,
+        "start_time": 0.033,
+        "vid_end": 7.6667,
+        "aud_end": 7.6833,
+        "drift_ms": -16.6
+      },
+      {
+        "clip": 4,
+        "text": "рады приветствовать вас на",
+        "frames": 63,
+        "start_time": 0.0,
+        "vid_end": 9.7667,
+        "aud_end": 9.7933,
+        "drift_ms": -26.6
+      },
+      {
+        "clip": 5,
+        "text": "нашем",
+        "frames": 17,
+        "start_time": 0.033,
+        "vid_end": 10.3333,
+        "aud_end": 10.3744,
+        "drift_ms": -41.02
+      },
+      {
+        "clip": 6,
+        "text": "празднике",
+        "frames": 27,
+        "start_time": 0.033,
+        "vid_end": 11.2333,
+        "aud_end": 11.2878,
+        "drift_ms": -54.46
+      },
+      {
+        "clip": 7,
+        "text": "спасибо большое за внимание",
+        "frames": 74,
+        "start_time": 0.033,
+        "vid_end": 13.7,
+        "aud_end": 13.7827,
+        "drift_ms": -82.69
+      },
+      {
+        "clip": 8,
+        "text": "хорошего настроения",
+        "frames": 60,
+        "start_time": 0.0,
+        "vid_end": 15.7,
+        "aud_end": 15.7709,
+        "drift_ms": -70.94
+      },
+      {
+        "clip": 9,
+        "text": "привет как дела",
+        "frames": 54,
+        "start_time": 0.033,
+        "vid_end": 17.5,
+        "aud_end": 17.5831,
+        "drift_ms": -83.13
+      },
+      {
+        "clip": 10,
+        "text": "я сказал иди сюда",
+        "frames": 66,
+        "start_time": 0.033,
+        "vid_end": 19.7,
+        "aud_end": 19.7994,
+        "drift_ms": -99.35
+      },
+      {
+        "clip": 11,
+        "text": "да все хорошо",
+        "frames": 55,
+        "start_time": 0.0,
+        "vid_end": 21.5333,
+        "aud_end": 21.6444,
+        "drift_ms": -111.04
+      },
+      {
+        "clip": 12,
+        "text": "добрый день уважаемые",
+        "frames": 71,
+        "start_time": 0.0,
+        "vid_end": 23.9,
+        "aud_end": 24.0173,
+        "drift_ms": -117.33
+      },
+      {
+        "clip": 13,
+        "text": "собрались здесь чтобы сказать",
+        "frames": 81,
+        "start_time": 0.0,
+        "vid_end": 26.6,
+        "aud_end": 26.7312,
+        "drift_ms": -131.19
+      },
+      {
+        "clip": 14,
+        "text": "самые теплые слова",
+        "frames": 56,
+        "start_time": 0.033,
+        "vid_end": 28.4667,
+        "aud_end": 28.618,
+        "drift_ms": -151.35
+      },
+      {
+        "clip": 15,
+        "text": "пусть каждый",
+        "frames": 32,
+        "start_time": 0.0,
+        "vid_end": 29.5333,
+        "aud_end": 29.6972,
+        "drift_ms": -163.85
+      },
+      {
+        "clip": 16,
+        "text": "приносит радость удачу",
+        "frames": 73,
+        "start_time": 0.033,
+        "vid_end": 31.9667,
+        "aud_end": 32.1354,
+        "drift_ms": -168.71
+      },
+      {
+        "clip": 17,
+        "text": "смотри слушай",
+        "frames": 55,
+        "start_time": 0.033,
+        "vid_end": 33.8,
+        "aud_end": 33.9979,
+        "drift_ms": -197.88
+      },
+      {
+        "clip": 18,
+        "text": "улыбайся",
+        "frames": 29,
+        "start_time": 0.0,
+        "vid_end": 34.7667,
+        "aud_end": 34.9584,
+        "drift_ms": -191.75
+      },
+      {
+        "clip": 19,
+        "text": "будет замечательно",
+        "frames": 49,
+        "start_time": 0.033,
+        "vid_end": 36.4,
+        "aud_end": 36.6117,
+        "drift_ms": -211.67
+      },
+      {
+        "clip": 20,
+        "text": "раз два три четыре",
+        "frames": 94,
+        "start_time": 0.0,
+        "vid_end": 39.5333,
+        "aud_end": 39.7418,
+        "drift_ms": -208.48
+      },
+      {
+        "clip": 21,
+        "text": "пять начинаем играть",
+        "frames": 73,
+        "start_time": 0.033,
+        "vid_end": 41.9667,
+        "aud_end": 42.2075,
+        "drift_ms": -240.85
+      },
+      {
+        "clip": 22,
+        "text": "люблю смотреть кино читать",
+        "frames": 79,
+        "start_time": 0.033,
+        "vid_end": 44.6,
+        "aud_end": 44.8522,
+        "drift_ms": -252.17
+      },
+      {
+        "clip": 23,
+        "text": "книги",
+        "frames": 17,
+        "start_time": 0.0,
+        "vid_end": 45.1667,
+        "aud_end": 45.4075,
+        "drift_ms": -240.87
+      },
+      {
+        "clip": 24,
+        "text": "слушать музыку",
+        "frames": 43,
+        "start_time": 0.0,
+        "vid_end": 46.6,
+        "aud_end": 46.8281,
+        "drift_ms": -228.12
+      },
+      {
+        "clip": 25,
+        "text": "приходите",
+        "frames": 26,
+        "start_time": 0.0,
+        "vid_end": 47.4667,
+        "aud_end": 47.6882,
+        "drift_ms": -221.56
+      },
+      {
+        "clip": 26,
+        "text": "почаще",
+        "frames": 24,
+        "start_time": 0.0,
+        "vid_end": 48.2667,
+        "aud_end": 48.4849,
+        "drift_ms": -218.25
+      },
+      {
+        "clip": 27,
+        "text": "до свидания",
+        "frames": 36,
+        "start_time": 0.0,
+        "vid_end": 49.4667,
+        "aud_end": 49.697,
+        "drift_ms": -230.29
+      },
+      {
+        "clip": 28,
+        "text": "новых встреч",
+        "frames": 37,
+        "start_time": 0.033,
+        "vid_end": 50.7,
+        "aud_end": 50.9605,
+        "drift_ms": -260.52
+      },
+      {
+        "clip": 29,
+        "text": "книги",
+        "frames": 17,
+        "start_time": 0.0,
+        "vid_end": 51.2667,
+        "aud_end": 51.5159,
+        "drift_ms": -249.23
+      },
+      {
+        "clip": 30,
+        "text": "парк",
+        "frames": 15,
+        "start_time": 0.0,
+        "vid_end": 51.7667,
+        "aud_end": 52.0269,
+        "drift_ms": -260.21
+      },
+      {
+        "clip": 31,
+        "text": "привет",
+        "frames": 16,
+        "start_time": 0.0,
+        "vid_end": 52.3,
+        "aud_end": 52.5495,
+        "drift_ms": -249.5
+      },
+      {
+        "clip": 32,
+        "text": "книги",
+        "frames": 17,
+        "start_time": 0.0,
+        "vid_end": 52.8667,
+        "aud_end": 53.1049,
+        "drift_ms": -238.21
+      },
+      {
+        "clip": 33,
+        "text": "парк",
+        "frames": 15,
+        "start_time": 0.0,
+        "vid_end": 53.3667,
+        "aud_end": 53.6159,
+        "drift_ms": -249.19
+      },
+      {
+        "clip": 34,
+        "text": "привет",
+        "frames": 14,
+        "start_time": 0.033,
+        "vid_end": 53.8333,
+        "aud_end": 54.0325,
+        "drift_ms": -199.19
+      }
+    ]
+  },
+  "final_cmd": {
+    "n_inputs": 35,
+    "chars": 2751,
+    "windows_limit": 32767,
+    "video_encode_passes": 2
+  },
+  "fixed_cmd_estimate": {
+    "n_inputs": 2,
+    "chars": 170,
+    "video_encode_passes": 1
+  }
+}

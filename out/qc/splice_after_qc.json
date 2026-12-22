@@ -1,0 +1,171 @@
+{
+  "msg_dir": "out\\ab\\splice\\after",
+  "seed": 0,
+  "clips": 2,
+  "subclips": 4,
+  "planned_duration": 2.1333333333333333,
+  "planned_frames": 64,
+  "files": {
+    "result.mp4": true,
+    "audio.wav": true,
+    "master.wav": true,
+    "plan.json": true
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "nb_frames": 64,
+    "duration": 2.133333,
+    "start_time": "0.000000",
+    "time_base": "1/30000",
+    "bit_rate": "22923"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 1,
+    "duration": 2.133,
+    "start_time": "0.000000",
+    "bit_rate": "190254"
+  },
+  "container": {
+    "duration": 2.133333,
+    "size_bytes": 61115
+  },
+  "av": {
+    "end_drift_ms": 0.333,
+    "wav_duration": 2.133333,
+    "planned_vs_wav_ms": 0.0,
+    "end_drift_vs_wav_ms": -0.0,
+    "max_boundary_drift_ms": 13.333,
+    "planned_frames_match": true,
+    "master_lag_samples": 0,
+    "master_lag_ms": 0.0,
+    "master_lag_corr": 0.99756
+  },
+  "loudness": {
+    "result": {
+      "I": -16.0,
+      "LRA": 0.0,
+      "TP": -2.5
+    },
+    "master": {
+      "I": -16.0,
+      "LRA": 0.0,
+      "TP": -2.5
+    }
+  },
+  "clipping": {
+    "result_max_abs": 0.751072,
+    "result_clipped_samples_ge_0.9999": 0,
+    "result_samples": 102400,
+    "wav_max_abs": 0.582092,
+    "wav_clipped_samples_ge_0.9999": 0,
+    "master_max_abs": 0.75,
+    "master_clipped_samples_ge_0.9999": 0,
+    "master_clipped_at_1.0": 0
+  },
+  "clicks": {
+    "n_planned_joints": 2,
+    "premaster_wav": {
+      "n_joints": 2,
+      "max_jump": 0.014008,
+      "max_jump_dbfs": -37.07,
+      "max_ratio": 1.49,
+      "max_ratio_p95": 0.66,
+      "joints": [
+        {
+          "sample": 15720,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.014008,
+          "jump_dbfs": -37.07,
+          "local_median": 0.009399,
+          "ratio": 1.49,
+          "local_p95": 0.021333,
+          "ratio_p95": 0.66,
+          "local_p99": 0.024337,
+          "ratio_p99": 0.58
+        },
+        {
+          "sample": 68760,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.002136,
+          "jump_dbfs": -53.41,
+          "local_median": 0.004578,
+          "ratio": 0.47,
+          "local_p95": 0.011597,
+          "ratio_p95": 0.18,
+          "local_p99": 0.014779,
+          "ratio_p99": 0.14
+        }
+      ]
+    },
+    "result_aac": {
+      "n_joints": 2,
+      "max_jump": 0.021844,
+      "max_jump_dbfs": -33.21,
+      "max_ratio": 1.48,
+      "max_ratio_p95": 0.65,
+      "joints": [
+        {
+          "sample": 15720,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.021844,
+          "jump_dbfs": -33.21,
+          "local_median": 0.014775,
+          "ratio": 1.48,
+          "local_p95": 0.033448,
+          "ratio_p95": 0.65,
+          "local_p99": 0.0384,
+          "ratio_p99": 0.57
+        },
+        {
+          "sample": 68760,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.003138,
+          "jump_dbfs": -50.07,
+          "local_median": 0.007331,
+          "ratio": 0.43,
+          "local_p95": 0.018496,
+          "ratio_p95": 0.17,
+          "local_p99": 0.023378,
+          "ratio_p99": 0.13
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "input_tokens": 2,
+    "planned_tokens": 2,
+    "covered_tokens": 2,
+    "coverage": 1.0,
+    "skipped": []
+  },
+  "asr_roundtrip": {
+    "enabled": true,
+    "expected_words": 2,
+    "recognized_words": 4,
+    "lcs": 0,
+    "match_rate": 0.0,
+    "asr_text": "все хорошо все хорошо",
+    "expected_not_matched": [
+      "всехорошо",
+      "всехорошо"
+    ]
+  },
+  "checks": {
+    "av_end_drift_le_33ms": true,
+    "av_boundary_drift_le_33ms": true,
+    "loudness_i_within_0.5lu": true,
+    "true_peak_le_-1.5dbtp": true,
+    "zero_hard_clipped_samples": true,
+    "splice_joints_clean_premaster": true,
+    "master_audio_aligned": true
+  }
+}

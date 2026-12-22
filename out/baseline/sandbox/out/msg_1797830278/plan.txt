@@ -1,0 +1,60 @@
+phrase	сегодня прекрасная погода и	1
+  9.270	12.000	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	мы идем гулять	1
+  12.000	13.080	D:\splicing\out\baseline\sandbox\tts_a.mp4
+word	парк	1
+  13.200	13.740	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	здравствуйте дорогие друзья	1
+  14.670	17.520	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	рады приветствовать вас на	1
+  18.690	20.640	D:\splicing\out\baseline\sandbox\tts_a.mp4
+word	нашем	1
+  20.640	21.150	D:\splicing\out\baseline\sandbox\tts_a.mp4
+stem(праздники)	празднике	1
+  21.150	22.020	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	спасибо большое за внимание	1
+  22.980	25.350	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	хорошего настроения	1
+  25.500	27.360	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	привет как дела	1
+  0.240	1.950	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	я сказал иди сюда	1
+  2.880	4.950	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	да все хорошо	1
+  6.600	8.340	D:\splicing\out\baseline\sandbox\tts_a.mp4
+phrase	добрый день уважаемые	1
+  0.000	2.310	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	собрались здесь чтобы сказать	1
+  4.830	7.440	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	самые теплые слова	1
+  7.470	9.210	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	пусть каждый	1
+  10.290	11.250	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	приносит радость удачу	1
+  11.610	13.920	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	смотри слушай	1
+  16.080	17.820	D:\splicing\out\baseline\sandbox\tts_c.mp4
+word	улыбайся	1
+  18.030	18.930	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	будет замечательно	1
+  20.250	21.780	D:\splicing\out\baseline\sandbox\tts_c.mp4
+phrase	раз два три четыре	1
+  0.090	3.090	D:\splicing\out\baseline\sandbox\tts_d.mp4
+phrase	пять начинаем играть	1
+  3.450	5.880	D:\splicing\out\baseline\sandbox\tts_d.mp4
+phrase	люблю смотреть кино читать	1
+  7.110	9.600	D:\splicing\out\baseline\sandbox\tts_d.mp4
+word	книги	1
+  9.630	10.110	D:\splicing\out\baseline\sandbox\tts_d.mp4
+phrase	слушать музыку	1
+  10.230	11.520	D:\splicing\out\baseline\sandbox\tts_d.mp4
+word	приходите	1
+  12.630	13.440	D:\splicing\out\baseline\sandbox\tts_d.mp4
+word	почаще	1
+  13.860	14.640	D:\splicing\out\baseline\sandbox\tts_d.mp4
+phrase	до свидания	1
+  16.560	17.700	D:\splicing\out\baseline\sandbox\tts_d.mp4
+phrase	новых встреч	1
+  18.270	19.410	D:\splicing\out\baseline\sandbox\tts_d.mp4
+
+MISSING: в, вдохновение

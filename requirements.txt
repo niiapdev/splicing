@@ -1,0 +1,21 @@
+# qqqf.py v4 — зависимости (проверено на Windows 10 x64, Python 3.13.4, только CPU)
+# Все пакеты устанавливаются с PyPI готовыми wheel-ами, компиляторы не нужны.
+# Установка:  python -m pip install -r requirements.txt
+
+# --- обязательные для рендера/индексации/QC (qqqf.py) ---
+numpy==2.3.1
+scipy==1.16.3
+onnxruntime==1.29.0
+vosk==0.3.45
+
+# --- для бенчмарка (замер пика RAM) и A/B-отчётов (графики, LUFS по элементам) ---
+# для работы самого qqqf.py не требуются
+psutil==7.2.2
+pyloudnorm==0.2.0
+matplotlib==3.10.8
+
+# Внешние (не Python-пакеты) требования:
+#   ffmpeg и ffprobe 8.x в PATH (использованы 8.1.1-essentials_build);
+#   модель Vosk: vosk-model-small-ru-0.22 в папке скрипта (или QWN_MODEL_DIR);
+#   модель Silero VAD: models/silero_vad.onnx (2.15 МБ; без неё — честный энергетический фолбэк);
+#   torch и faster-whisper НЕ требуются (использовались только в аудит-экспериментах и в qqqf.py не импортируются).

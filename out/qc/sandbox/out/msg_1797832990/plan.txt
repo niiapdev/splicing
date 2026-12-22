@@ -1,0 +1,6 @@
+phrase	привет как дела	1
+  0.240	1.950	D:\splicing\out\qc\sandbox\tts_a.mp4
+phrase	я сказал иди сюда	1
+  6.720	8.400	D:\splicing\out\qc\sandbox\tts_b.mp4
+phrase	да да все хорошо	1
+  5.880	8.340	D:\splicing\out\qc\sandbox\tts_a.mp4

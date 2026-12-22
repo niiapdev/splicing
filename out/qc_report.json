@@ -1,0 +1,1257 @@
+{
+  "meta": {
+    "generated_at": "2026-12-22 08:05:49",
+    "machine": {
+      "cpu": "Intel Core i3-10100 (4C/8T)",
+      "ram_gb": 15.83,
+      "os": "Windows 10",
+      "python": "3.13.4",
+      "ffmpeg": "ffmpeg version 8.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "source": {
+      "file": "19427324005040.mp4",
+      "sha256": "1dedcdfad28f53e2c032b032ed47ef114f8a4d47af32ec35d71cadc160fa046a",
+      "bytes": 6014449,
+      "unchanged": true
+    },
+    "script": {
+      "file": "qqqf.py",
+      "lines": 1903,
+      "sha256": "91920ce48c9b91f63e3a45c64ed5fd7695090090c889640e997eb9ee23ccab59",
+      "audit": "AUDIT.md",
+      "change_log": "CHANGELOG.md"
+    },
+    "seed_default": 0,
+    "stress_case": {
+      "text_file": "out/qc/stress_text.txt",
+      "tokens": 79,
+      "sandbox_db": "out/qc/sandbox/voice.db (5 видео: исходник + tts_a..d, 188 слов)"
+    },
+    "artifacts": {
+      "fixed_stress_run": "out/qc/sandbox/out/msg_1797833960/",
+      "baseline_stress_run": "out/baseline/sandbox/out/msg_1797833180/",
+      "fixed_root_demo": "out/msg_1797833990/",
+      "baseline_root_demo": "out/msg_1797830096/",
+      "fixed_splice": "out/ab/splice/after/",
+      "baseline_splice": "out/baseline/sandbox/out/msg_1797830578/",
+      "fixed_morph": "out/ab/morph/after_v_vdohnovenie/",
+      "ab_dir": "out/ab/",
+      "bench": "BENCH.md"
+    }
+  },
+  "checks": [
+    {
+      "id": "av_drift_end",
+      "criterion": "A/V-дрейф в конце result.mp4 на 30+ клипах (видео − аудио/таймлайн)",
+      "target": "≤ 33 мс (и на границах клипов)",
+      "baseline": {
+        "clips": 34,
+        "end_drift_ms": -199.19,
+        "max_abs_drift_ms": 260.521
+      },
+      "fixed": {
+        "clips": 35,
+        "subclips": 35,
+        "end_drift_ms": 0.0,
+        "max_boundary_drift_ms": 16.667,
+        "planned_frames_match": true,
+        "video_frames": 1659,
+        "planned_frames": 1659,
+        "video_duration_s": 55.3,
+        "audio_duration_s": 55.3,
+        "wav_duration_s": 55.3
+      },
+      "pass": true,
+      "evidence": "out/ab/sync/metrics.json; out/ab/sync/sync_drift.png; out/ab/sync/sync_spectrogram_before_after.png",
+      "note": "baseline: 34 клипа, ошибка копится (макс −260.5 мс, конец −199.2 мс); fixed: 35 клипов, кадры round(cum*30), последний клип без лишнего gap, WAV добит до total_frames*1600"
+    },
+    {
+      "id": "loudness_integrated",
+      "criterion": "Integrated громкость result.mp4 (ffmpeg ebur128)",
+      "target": "−16.0 ± 0.5 LUFS",
+      "baseline": {
+        "I": -16.7,
+        "LRA": 1.5,
+        "sample_rate": 96000
+      },
+      "fixed": {
+        "I": -16.0,
+        "LRA": 1.7,
+        "sample_rate": 48000
+      },
+      "pass": true,
+      "evidence": "out/qc/fixed_qc_final.json; out/ab/loudness/metrics.json; out/ab/loudness/loudness_spectrogram_before_after.png",
+      "note": "плюс по-элементный разброс LUFS: 2.73 LU (RMS-норма) → 1.99 LU (K-взвешенная норма, потолок 0.85)"
+    },
+    {
+      "id": "true_peak",
+      "criterion": "True Peak result.mp4 (ffmpeg ebur128)",
+      "target": "≤ −1.5 dBTP",
+      "baseline": {
+        "TP": -1.3
+      },
+      "fixed": {
+        "TP": -2.1
+      },
+      "pass": true,
+      "evidence": "out/qc/fixed_qc_final.json; out/ab/loudness/metrics.json"
+    },
+    {
+      "id": "zero_hard_clipping",
+      "criterion": "Жёстко клиппированные сэмплы (|x| ≥ 0.9999) в result.mp4, master.wav, audio.wav",
+      "target": "0 сэмплов",
+      "baseline": {
+        "result_clipped": 0,
+        "result_max_abs": 0.85699
+      },
+      "fixed": {
+        "result_clipped": 0,
+        "result_max_abs": 0.762619,
+        "wav_clipped": 0,
+        "wav_max_abs": 0.849976,
+        "master_clipped": 0,
+        "master_max_abs": 0.75
+      },
+      "pass": true,
+      "evidence": "out/qc/fixed_qc_final.json; out/qc/root_demo_qc.json",
+      "note": "hard clip ±0.99 в baseline на корпусе не проявлялся (0/164 строк БД) — латентный дефект, закрыт потолком 0.85 и alimiter limit=0.75"
+    },
+    {
+      "id": "click_detector_joints",
+      "criterion": "Детектор щелчков на splice-стыках: max |Δsample| и кратность локальному p95 |Δ| (окно ±10 мс)",
+      "target": "нет аномалии: |Δ| ≤ 1.5× локального p95 (эталон щелчка аудита: 2.29×p95)",
+      "baseline": {
+        "case": "всехорошо всехорошо (2 splice-клипа)",
+        "max_jump": 0.048248,
+        "max_jump_dbfs": -26.33,
+        "ratio_med": 12.16,
+        "ratio_p95": 2.29,
+        "joints": [
+          {
+            "sample": 12960,
+            "item": 0,
+            "piece": 0,
+            "jump": 0.048248,
+            "jump_dbfs": -26.33,
+            "local_median": 0.003967,
+            "ratio": 12.16,
+            "local_p95": 0.021107,
+            "ratio_p95": 2.29,
+            "local_p99": 0.041559,
+            "ratio_p99": 1.16
+          },
+          {
+            "sample": 57794,
+            "item": 1,
+            "piece": 0,
+            "jump": 0.00058,
+            "jump_dbfs": -64.73,
+            "local_median": 0.003632,
+            "ratio": 0.16,
+            "local_p95": 0.010779,
+            "ratio_p95": 0.05,
+            "local_p99": 0.013925,
+            "ratio_p99": 0.04
+          }
+        ]
+      },
+      "fixed": {
+        "case": "всехорошо всехорошо (2 splice-клипа, один голос)",
+        "max_jump": 0.014008,
+        "max_jump_dbfs": -37.07,
+        "ratio_med": 1.49,
+        "ratio_p95": 0.66,
+        "joints": [
+          {
+            "sample": 15720,
+            "item": 0,
+            "piece": 0,
+            "jump": 0.014008,
+            "jump_dbfs": -37.07,
+            "local_median": 0.009399,
+            "ratio": 1.49,
+            "local_p95": 0.021333,
+            "ratio_p95": 0.66,
+            "local_p99": 0.024337,
+            "ratio_p99": 0.58
+          },
+          {
+            "sample": 68760,
+            "item": 1,
+            "piece": 0,
+            "jump": 0.002136,
+            "jump_dbfs": -53.41,
+            "local_median": 0.004578,
+            "ratio": 0.47,
+            "local_p95": 0.011597,
+            "ratio_p95": 0.18,
+            "local_p99": 0.014779,
+            "ratio_p99": 0.14
+          }
+        ],
+        "root_demo_8_joints": {
+          "max_jump": 0.053894,
+          "max_jump_dbfs": -25.37,
+          "ratio_med": 5.79,
+          "ratio_p95": 0.98
+        }
+      },
+      "pass": true,
+      "evidence": "out/ab/splice/{before,after}_audio.wav; out/ab/splice/splice_zoom_joint.png; out/ab/splice/splice_spec_{before,after}.png; out/qc/root_demo_qc.json",
+      "note": "premaster WAV (audio.wav) до мастеринга; в AAC-декоде природные ВЧ-колебания фрикативов дают |Δ| до 0.32, это не щелчок"
+    },
+    {
+      "id": "asr_roundtrip",
+      "criterion": "ASR-round-trip Vosk small-ru против монтажного листа (LCS)",
+      "target": "не ниже baseline",
+      "baseline": {
+        "stress_79": {
+          "lcs": 76,
+          "expected": 79,
+          "rate": 0.962,
+          "not_matched": [
+            "празднике",
+            "улыбайся",
+            "привет"
+          ]
+        },
+        "root_demo": {
+          "lcs": 0,
+          "expected": 2,
+          "asr_text": "сделать путем"
+        },
+        "splice": {
+          "asr_text": "все хорошо все хорошо",
+          "lcs": 2,
+          "expected": 2
+        }
+      },
+      "fixed": {
+        "stress_79": {
+          "lcs": 77,
+          "expected": 79,
+          "rate": 0.9747,
+          "not_matched": [
+            "празднике",
+            "улыбайся"
+          ]
+        },
+        "root_demo": {
+          "lcs": 1,
+          "expected": 2,
+          "asr_text": "привет как дела и люди"
+        },
+        "splice": {
+          "asr_text": "все хорошо все хорошо",
+          "lcs": 2,
+          "expected": 2
+        },
+        "morph_v_vdohnovenie": {
+          "found": [
+            "в",
+            "вдохновение"
+          ],
+          "asr_text": "вдохновение"
+        }
+      },
+      "pass": true,
+      "evidence": "out/ab/morph/metrics.json; out/ab/morph/asr_coverage_bars.png; out/qc/baseline_qc.json; out/qc/fixed_qc_final.json",
+      "note": "остаточные ошибки fixed на стрессе: «празднике»→«праздник» (stem), «улыбайся»→«улыбаясь»; baseline также терял «привет»"
+    },
+    {
+      "id": "coverage",
+      "criterion": "Покрытие слов входного текста монтажным листом",
+      "target": "не ниже baseline",
+      "baseline": {
+        "stress_79": 1.0,
+        "root_demo": 0.1818
+      },
+      "fixed": {
+        "stress_79": 1.0,
+        "root_demo": 0.5455,
+        "morph_v_vdohnovenie": {
+          "input": 2,
+          "covered": 2
+        }
+      },
+      "pass": true,
+      "evidence": "out/ab/morph/metrics.json; out/qc/fixed_qc_final.json; out/qc/root_demo_qc.json",
+      "note": "корневой demo: 2/11 → 6/11 (слова «я, сюда, да, хорошо» отсутствуют в единственном исходнике — потолок библиотеки)"
+    },
+    {
+      "id": "render_time",
+      "criterion": "Время рендера стресс-ролика (79 слов, 35 клипов) относительно baseline",
+      "target": "≤ 1.5× baseline",
+      "baseline": {
+        "elapsed_s": 15.43219804763794,
+        "wall_s": 15.786
+      },
+      "fixed": {
+        "elapsed_s": 13.968092679977417,
+        "wall_s": 14.374,
+        "elapsed_ratio": 0.905,
+        "wall_ratio": 0.911
+      },
+      "pass": true,
+      "evidence": "out/qc/bench_baseline.json; out/qc/bench_fixed.json; BENCH.md",
+      "note": "третий прогон fixed: 13.634 с (0.883×); baseline 15.432 с"
+    },
+    {
+      "id": "peak_ram",
+      "criterion": "Пик RAM дерева процессов (psutil, опрос 50 мс) и бюджет",
+      "target": "≤ 12 ГБ",
+      "baseline": {
+        "peak_tree_rss_mb": 882.1
+      },
+      "fixed": {
+        "peak_tree_rss_mb": 569.9,
+        "ratio": 0.646
+      },
+      "pass": true,
+      "evidence": "out/qc/bench_fixed.json; BENCH.md"
+    },
+    {
+      "id": "determinism",
+      "criterion": "Два (и более) прогона с одним seed → идентичный монтажный лист",
+      "target": "plan.json побайтово совпадает",
+      "baseline": {
+        "note": "baseline: 3 прогона без seed → 3 разных плана (B11)"
+      },
+      "fixed": {
+        "runs": 5,
+        "sha256": [
+          "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703"
+        ],
+        "bytes": 28390,
+        "identical": true,
+        "clips": 35,
+        "total_frames": 1659
+      },
+      "pass": true,
+      "evidence": "out/ab/morph/metrics.json → determinism; plan.json прогонов msg_1797833149/3211/3308/3705/3960",
+      "note": "seed по умолчанию 0; seed=1 даёт другой план (splice_probe.log)"
+    },
+    {
+      "id": "video_single_encode",
+      "criterion": "Одно кодирование видео в финале (без второго поколения) и без прыжка -stream_loop",
+      "target": "1 проход; кадры result = кадры клипов; start_time=0; ровно N кадров",
+      "baseline": {
+        "encode_passes": 2,
+        "pass1_bytes": 1252589,
+        "pass2_bytes": 1397235,
+        "size_growth_p2_pct": 11.5,
+        "ssim_pass1": 0.965577,
+        "ssim_pass2": 0.965067,
+        "psnr_p2_vs_p1_db": 51.817193,
+        "loop_nb_frames": 89,
+        "loop_start_time": "0.033000",
+        "loop_scene_changes": [
+          0.633,
+          1.5,
+          1.867,
+          2.1,
+          2.767
+        ],
+        "clips_start_time_0.033": 15
+      },
+      "fixed": {
+        "encode_passes": 1,
+        "frames_bit_exact": 1659,
+        "of_frames": 1659,
+        "equal": true,
+        "loop_nb_frames": 90,
+        "loop_start_time": "0.000000",
+        "loop_scene_changes": [],
+        "clips_start_time_0.033": 0,
+        "final_cmd_inputs": 2,
+        "final_cmd_chars": 170,
+        "bitrate_bps": 13855
+      },
+      "pass": true,
+      "evidence": "out/ab/video/metrics.json; out/ab/video/loop_jump_contact_sheet.png; out/ab/video/loop_{before,after}.mp4",
+      "note": "baseline: 2 прохода (veryfast crf22 → medium crf20), +11.5% размера, SSIM 0.96558→0.96507 (ffmpeg ssim без масштабирования); loop: 89 кадров/start_time 0.033/5 склеек сцены → 90 кадров/start_time 0/0 склеек"
+    },
+    {
+      "id": "energy_trim",
+      "criterion": "energy_trim: сохранение тихих фрикативов и удаление музыки вокруг речи",
+      "target": "фрикатив сохранён; музыка срезана; ASR речи не хуже",
+      "baseline": {
+        "fricative_kept_ms": 19.5,
+        "music_after_ms": 1000.0,
+        "music_removed_pct": 0.0,
+        "asr": "собрались здесь чтобы сказать"
+      },
+      "fixed": {
+        "fricative_kept_ms": 90.0,
+        "music_after_ms": 335.0,
+        "music_removed_pct": 66.5,
+        "asr": "собрались здесь чтобы сказать",
+        "synth_fallback": true
+      },
+      "pass": true,
+      "evidence": "out/ab/trim/{case_a,case_b_real,case_c_synth}_{input,before,after}.wav; out/ab/trim/trim_*.png; out/ab/trim/metrics.json",
+      "note": "B (реальная TTS-речь «собрались здесь чтобы сказать» + музыка): удалено 66.5% музыки (1000→335 мс), ASR без изменений; C (синтетика): VAD не видит речи → честный фолбэк, границы не тронуты"
+    },
+    {
+      "id": "index_and_morph",
+      "criterion": "Индексация коротких слов и морфология: найдены «в» (0.09 с) и «вдохновение» (conf 0.512)",
+      "target": "слова не теряются из-за порогов conf/dur; чужие stem не подменяют слово",
+      "baseline": {
+        "v_vdohnovenie_plan": "не нашлось совсем: в, вдохновение"
+      },
+      "fixed": {
+        "v_vdohnovenie_plan": [
+          {
+            "text": "в",
+            "kind": "word",
+            "segs": [
+              [
+                "tts_a.mp4",
+                13.11,
+                13.2
+              ]
+            ]
+          },
+          {
+            "text": "вдохновение",
+            "kind": "word",
+            "segs": [
+              [
+                "tts_c.mp4",
+                14.04,
+                15.12
+              ]
+            ]
+          }
+        ],
+        "asr_text": "вдохновение",
+        "root_db_words": 54,
+        "root_db_index_version": "2"
+      },
+      "pass": true,
+      "evidence": "out/ab/morph/metrics.json; out/ab/morph/morph_after_spec.png; out/qc/sandbox/voice.db; voice.db",
+      "note": "в финальном ролике «в вдохновение» Vosk слышит «вдохновение» (короткое «в» 0.09 с не распознаётся)"
+    },
+    {
+      "id": "cli_and_db",
+      "criterion": "Совместимость CLI (stats/index/demo/stdin/--text/--seed) и миграция существующей voice.db без потери данных",
+      "target": "старые команды работают; исходные видео не изменены",
+      "baseline": {
+        "root_db_orig": {
+          "backup": "out/baseline/voice_root_backup.db",
+          "words": 37,
+          "tables": [
+            "words",
+            "done"
+          ]
+        }
+      },
+      "fixed": {
+        "root_db_now": {
+          "tables": [
+            "done",
+            "file_meta",
+            "files_v2",
+            "meta",
+            "words"
+          ],
+          "meta": {
+            "index_version": "2"
+          },
+          "words_total": 54,
+          "words_distinct": 44,
+          "files": [
+            "D:\\splicing\\19427324005040.mp4"
+          ]
+        },
+        "source_sha256": "1dedcdfad28f53e2c032b032ed47ef114f8a4d47af32ec35d71cadc160fa046a",
+        "source_matches_baseline_copy": true,
+        "root_files": [
+          "19427324005040.mp4",
+          "AUDIT.md",
+          "BENCH.md",
+          "CHANGELOG.md",
+          "README.md",
+          "qqqf.py",
+          "requirements.txt",
+          "voice.db"
+        ],
+        "demo": {
+          "clips": 6,
+          "subclips": 14,
+          "frames": 82,
+          "end_drift_ms": -2.0,
+          "I": -16.0,
+          "TP": -2.3,
+          "clipped": 0
+        },
+        "stdin": {
+          "text": "добро пожаловать все хорошо",
+          "result": "out/msg_1797833994 (2 клипа: «добро пожаловать» + «все»; «хорошо» нет в корневой БД)"
+        }
+      },
+      "pass": true,
+      "evidence": "out/qc/root_demo_qc.json; out/qc/root_demo.log; out/qc/root_stdin.log; out/qc/root_index.log; out/qc/root_stats.log; out/qc/inspect_root.py",
+      "note": "миграция: только новые таблицы files_v2/file_meta/meta; старая таблица words/done сохранена; в корне words 37→54 (переиндексация v2 с новыми порогами); «хвост»-сироты при смене пути файла не чистятся (латентно, в корне не возникло)"
+    }
+  ],
+  "all_checks_pass": true,
+  "passed": 14,
+  "total_checks": 14,
+  "baseline": {
+    "root_demo": {
+      "dir": "out/msg_1797830096",
+      "clips": 2,
+      "duration_s": 0.546,
+      "coverage": "2/11",
+      "asr_lcs": 0,
+      "asr_text": "сделать путём",
+      "plan": "splice×1 дела 9.913–10.207 (из «сделать») + word все 1.920–2.093"
+    },
+    "stress_79": {
+      "qc": "out/qc/baseline_qc.json",
+      "clips": 34,
+      "video_frames": 1615,
+      "video_duration_s": 53.833333,
+      "audio_duration_s": 53.828,
+      "wav_duration_s": 54.032521,
+      "audio_sr": 96000,
+      "I": -16.7,
+      "TP": -1.3,
+      "LRA": 1.5,
+      "clipped_samples": 0,
+      "end_drift_ms": -199.19,
+      "max_abs_drift_ms": 260.521,
+      "clips_start_time_0.033": 15,
+      "asr_lcs": 76,
+      "asr_expected": 79,
+      "asr_not_matched": [
+        "празднике",
+        "улыбайся",
+        "привет"
+      ],
+      "coverage": 1.0,
+      "final_cmd_inputs": 35,
+      "final_cmd_chars": 2751,
+      "video_encode_passes": 2
+    },
+    "splice": {
+      "n_joints": 2,
+      "max_jump": 0.048248,
+      "max_jump_dbfs": -26.33,
+      "max_ratio_med": 12.16,
+      "max_ratio_p95": 2.29,
+      "joints": [
+        {
+          "sample": 12960,
+          "item": 0,
+          "piece": 0,
+          "jump": 0.048248,
+          "jump_dbfs": -26.33,
+          "local_median": 0.003967,
+          "ratio": 12.16,
+          "local_p95": 0.021107,
+          "ratio_p95": 2.29,
+          "local_p99": 0.041559,
+          "ratio_p99": 1.16
+        },
+        {
+          "sample": 57794,
+          "item": 1,
+          "piece": 0,
+          "jump": 0.00058,
+          "jump_dbfs": -64.73,
+          "local_median": 0.003632,
+          "ratio": 0.16,
+          "local_p95": 0.010779,
+          "ratio_p95": 0.05,
+          "local_p99": 0.013925,
+          "ratio_p99": 0.04
+        }
+      ],
+      "asr_text": "все хорошо все хорошо",
+      "pieces": [
+        [
+          "19427324005040.mp4:13.830-14.100 («все», ориг.)",
+          "tts_a.mp4:7.745-8.340 («хорошо» TTS)"
+        ],
+        [
+          "tts_b.mp4:11.280-11.640 («все» TTS)",
+          "tts_c.mp4:22.860-23.550 («хорошо» TTS)"
+        ]
+      ],
+      "audio_sr": 48000,
+      "n_subclips": 2
+    },
+    "determinism_note": "3 прогона без seed → 3 разных плана (AUDIT.md B11)"
+  },
+  "fixed": {
+    "stress_79": {
+      "qc": "out/qc/fixed_qc_final.json",
+      "run": "out\\qc\\sandbox\\out\\msg_1797833960",
+      "seed": 0,
+      "clips": 35,
+      "subclips": 35,
+      "planned_frames": 1659,
+      "video": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "fps": "30/1",
+        "nb_frames": 1659,
+        "duration": 55.3,
+        "start_time": "0.000000",
+        "time_base": "1/30000",
+        "bit_rate": "13855"
+      },
+      "audio": {
+        "codec": "aac",
+        "sample_rate": "48000",
+        "channels": 1,
+        "duration": 55.3,
+        "start_time": "0.000000",
+        "bit_rate": "169404"
+      },
+      "container": {
+        "duration": 55.3,
+        "size_bytes": 1329638
+      },
+      "av": {
+        "end_drift_ms": 0.0,
+        "wav_duration": 55.3,
+        "planned_vs_wav_ms": 0.0,
+        "end_drift_vs_wav_ms": 0.0,
+        "max_boundary_drift_ms": 16.667,
+        "planned_frames_match": true,
+        "master_lag_samples": 0,
+        "master_lag_ms": 0.0,
+        "master_lag_corr": 0.97593
+      },
+      "loudness": {
+        "result": {
+          "I": -16.0,
+          "LRA": 1.7,
+          "TP": -2.1
+        },
+        "master": {
+          "I": -16.0,
+          "LRA": 1.7,
+          "TP": -2.1
+        }
+      },
+      "clipping": {
+        "result_max_abs": 0.762619,
+        "result_clipped_samples_ge_0.9999": 0,
+        "result_samples": 2655232,
+        "wav_max_abs": 0.849976,
+        "wav_clipped_samples_ge_0.9999": 0,
+        "master_max_abs": 0.75,
+        "master_clipped_samples_ge_0.9999": 0,
+        "master_clipped_at_1.0": 0
+      },
+      "clicks": {
+        "n_joints": 0,
+        "max_jump": null,
+        "max_jump_dbfs": null,
+        "max_ratio": null,
+        "max_ratio_p95": null
+      },
+      "coverage": {
+        "input_tokens": 79,
+        "planned_tokens": 79,
+        "covered_tokens": 79,
+        "coverage": 1.0,
+        "skipped": []
+      },
+      "asr": {
+        "enabled": true,
+        "expected_words": 79,
+        "recognized_words": 83,
+        "lcs": 77,
+        "match_rate": 0.9747,
+        "expected_not_matched": [
+          "празднике",
+          "улыбайся"
+        ]
+      },
+      "asr_text": "сегодня прекрасная погода и мы идем гулять в парк здравствуйте дорогие друзья рады приветствовать вас на нашем праздник спасибо большое за внимание к хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбаясь все будет замечательно раз два три четыре пять начинаем мы играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк привет книги парк привет",
+      "checks": {
+        "av_end_drift_le_33ms": true,
+        "av_boundary_drift_le_33ms": true,
+        "loudness_i_within_0.5lu": true,
+        "true_peak_le_-1.5dbtp": true,
+        "zero_hard_clipped_samples": true,
+        "master_audio_aligned": true
+      }
+    },
+    "root_demo": {
+      "qc": "out/qc/root_demo_qc.json",
+      "run": "out\\msg_1797833990",
+      "clips": 6,
+      "subclips": 14,
+      "frames": 82,
+      "end_drift_ms": -2.0,
+      "max_boundary_drift_ms": 13.771,
+      "I": -16.0,
+      "TP": -2.3,
+      "clipped": 0,
+      "clicks": {
+        "n_joints": 8,
+        "max_jump": 0.053894,
+        "max_jump_dbfs": -25.37,
+        "max_ratio": 5.79,
+        "max_ratio_p95": 0.98
+      },
+      "coverage": {
+        "input_tokens": 11,
+        "planned_tokens": 6,
+        "covered_tokens": 6,
+        "coverage": 0.5455,
+        "skipped": [
+          "я",
+          "сюда",
+          "да",
+          "да",
+          "хорошо"
+        ]
+      },
+      "asr_lcs": 3,
+      "asr_expected": 6,
+      "asr_text": "привет как дела и люди",
+      "checks": {
+        "av_end_drift_le_33ms": true,
+        "av_boundary_drift_le_33ms": true,
+        "loudness_i_within_0.5lu": true,
+        "true_peak_le_-1.5dbtp": true,
+        "zero_hard_clipped_samples": true,
+        "splice_joints_clean_premaster": true,
+        "master_audio_aligned": true
+      }
+    },
+    "splice_after": {
+      "qc": "out/qc/splice_after_qc.json",
+      "clips": 2,
+      "subclips": 4,
+      "end_drift_ms": 0.333,
+      "max_boundary_drift_ms": 13.333,
+      "I": -16.0,
+      "TP": -2.5,
+      "clipped": 0,
+      "clicks": {
+        "n_joints": 2,
+        "max_jump": 0.014008,
+        "max_jump_dbfs": -37.07,
+        "max_ratio": 1.49,
+        "max_ratio_p95": 0.66
+      },
+      "checks": {
+        "av_end_drift_le_33ms": true,
+        "av_boundary_drift_le_33ms": true,
+        "loudness_i_within_0.5lu": true,
+        "true_peak_le_-1.5dbtp": true,
+        "zero_hard_clipped_samples": true,
+        "splice_joints_clean_premaster": true,
+        "master_audio_aligned": true
+      }
+    },
+    "morph_after": {
+      "qc": "out/qc/morph_after_qc.json",
+      "clips": 2,
+      "I": -16.0,
+      "TP": -2.5,
+      "clipped": 0,
+      "coverage": {
+        "input_tokens": 2,
+        "planned_tokens": 2,
+        "covered_tokens": 2,
+        "coverage": 1.0,
+        "skipped": []
+      },
+      "asr_lcs": 1,
+      "asr_text": "вдохновение",
+      "checks": {
+        "av_end_drift_le_33ms": true,
+        "av_boundary_drift_le_33ms": true,
+        "loudness_i_within_0.5lu": true,
+        "true_peak_le_-1.5dbtp": true,
+        "zero_hard_clipped_samples": true,
+        "master_audio_aligned": true
+      }
+    }
+  },
+  "determinism": {
+    "description": "все прогоны стресс-текста (79 токенов) с seed=0 на одной и той же БД песочницы",
+    "runs": [
+      {
+        "dir": "msg_1797833149",
+        "sha256": "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703",
+        "bytes": 28390,
+        "clips": 35,
+        "total_frames": 1659
+      },
+      {
+        "dir": "msg_1797833211",
+        "sha256": "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703",
+        "bytes": 28390,
+        "clips": 35,
+        "total_frames": 1659
+      },
+      {
+        "dir": "msg_1797833308",
+        "sha256": "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703",
+        "bytes": 28390,
+        "clips": 35,
+        "total_frames": 1659
+      },
+      {
+        "dir": "msg_1797833705",
+        "sha256": "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703",
+        "bytes": 28390,
+        "clips": 35,
+        "total_frames": 1659
+      },
+      {
+        "dir": "msg_1797833960",
+        "sha256": "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703",
+        "bytes": 28390,
+        "clips": 35,
+        "total_frames": 1659
+      }
+    ],
+    "unique_plan_sha256": [
+      "c317ef47f3266bcca6deaec54cf2de585fa0f1c9daf581ef1ab67d483efca703"
+    ],
+    "identical": true,
+    "note": "seed=1 даёт другой план (см. out/qc/splice_probe.log: «празднике» seed 0 → «праздник и», seed 1 → «праздник»)"
+  },
+  "bench": {
+    "baseline": {
+      "cmd": [
+        "python",
+        "out\\qc\\run_baseline_stress.py"
+      ],
+      "wall_sec": 15.786,
+      "elapsed_sec": 15.43219804763794,
+      "peak_tree_rss_mb": 882.1
+    },
+    "fixed": {
+      "cmd": [
+        "python",
+        "out\\qc\\run_fixed_stress.py",
+        "0"
+      ],
+      "wall_sec": 14.374,
+      "elapsed_sec": 13.968092679977417,
+      "peak_tree_rss_mb": 569.9
+    },
+    "elapsed_ratio": 0.905,
+    "wall_ratio": 0.911,
+    "ram_ratio": 0.646,
+    "report": "BENCH.md"
+  },
+  "ab": {
+    "sync": {
+      "metrics": "out/ab/sync/metrics.json",
+      "files": [
+        "after_master_float.wav",
+        "after_result_audio.wav",
+        "before_result_audio.wav",
+        "sync_drift.png",
+        "sync_spectrogram_before_after.png",
+        "sync_waveform_first12s.png"
+      ]
+    },
+    "splice": {
+      "metrics": "out/ab/splice/metrics.json",
+      "baseline": {
+        "n_joints": 2,
+        "max_jump": 0.048248,
+        "max_jump_dbfs": -26.33,
+        "max_ratio_med": 12.16,
+        "max_ratio_p95": 2.29,
+        "joints": [
+          {
+            "sample": 12960,
+            "item": 0,
+            "piece": 0,
+            "jump": 0.048248,
+            "jump_dbfs": -26.33,
+            "local_median": 0.003967,
+            "ratio": 12.16,
+            "local_p95": 0.021107,
+            "ratio_p95": 2.29,
+            "local_p99": 0.041559,
+            "ratio_p99": 1.16
+          },
+          {
+            "sample": 57794,
+            "item": 1,
+            "piece": 0,
+            "jump": 0.00058,
+            "jump_dbfs": -64.73,
+            "local_median": 0.003632,
+            "ratio": 0.16,
+            "local_p95": 0.010779,
+            "ratio_p95": 0.05,
+            "local_p99": 0.013925,
+            "ratio_p99": 0.04
+          }
+        ],
+        "asr_text": "все хорошо все хорошо",
+        "pieces": [
+          [
+            "19427324005040.mp4:13.830-14.100 («все», ориг.)",
+            "tts_a.mp4:7.745-8.340 («хорошо» TTS)"
+          ],
+          [
+            "tts_b.mp4:11.280-11.640 («все» TTS)",
+            "tts_c.mp4:22.860-23.550 («хорошо» TTS)"
+          ]
+        ],
+        "audio_sr": 48000,
+        "n_subclips": 2
+      },
+      "fixed": {
+        "n_joints": 2,
+        "max_jump": 0.014008,
+        "max_jump_dbfs": -37.07,
+        "max_ratio_med": 1.49,
+        "max_ratio_p95": 0.66,
+        "joints": [
+          {
+            "sample": 15720,
+            "item": 0,
+            "piece": 0,
+            "jump": 0.014008,
+            "jump_dbfs": -37.07,
+            "local_median": 0.009399,
+            "ratio": 1.49,
+            "local_p95": 0.021333,
+            "ratio_p95": 0.66,
+            "local_p99": 0.024337,
+            "ratio_p99": 0.58
+          },
+          {
+            "sample": 68760,
+            "item": 1,
+            "piece": 0,
+            "jump": 0.002136,
+            "jump_dbfs": -53.41,
+            "local_median": 0.004578,
+            "ratio": 0.47,
+            "local_p95": 0.011597,
+            "ratio_p95": 0.18,
+            "local_p99": 0.014779,
+            "ratio_p99": 0.14
+          }
+        ],
+        "asr_text": "все хорошо все хорошо",
+        "pieces": [
+          [
+            "tts_a.mp4:7.320-7.650",
+            "tts_a.mp4:7.650-8.340"
+          ],
+          [
+            "tts_b.mp4:11.280-11.640",
+            "tts_b.mp4:11.640-12.330"
+          ]
+        ],
+        "audio_sr": 48000,
+        "n_subclips": 4
+      }
+    },
+    "trim": {
+      "metrics": "out/ab/trim/metrics.json",
+      "summary": {
+        "a_fricative": {
+          "input_ms": 390.0,
+          "before_ms": 319.5,
+          "after_ms": 390.0,
+          "sr": 48000,
+          "fricative_true_ms": 90.0,
+          "fricative_kept_before_ms": 19.5,
+          "fricative_kept_after_ms": 90.0,
+          "asr_note": "синтетический тон+шум, ASR неприменим"
+        },
+        "b_real_speech_music": {
+          "input_ms": 3610.0,
+          "before_ms": 3610.0,
+          "after_ms": 2945.0,
+          "sr": 48000,
+          "speech_true_bounds_s": [
+            0.5,
+            3.11
+          ],
+          "speech_true_ms": 2610.0,
+          "speech_found_in_after_at_s": 0.115,
+          "speech_corr_after": 0.99335,
+          "music_before_ms": 1000.0,
+          "music_after_ms": 335.0,
+          "music_removed_pct": 66.5,
+          "music_rms_first_100ms_input": 0.0224,
+          "music_rms_first_100ms_before": 0.0224,
+          "music_rms_first_100ms_after": 0.0161,
+          "asr_input": "собрались здесь чтобы сказать",
+          "asr_before": "собрались здесь чтобы сказать",
+          "asr_after": "собрались здесь чтобы сказать"
+        },
+        "c_synth_music": {
+          "input_ms": 1300.0,
+          "before_ms": 1300.0,
+          "after_ms": 1300.0,
+          "sr": 48000,
+          "vad_max_prob": 0.4204,
+          "vad_speech_frames": 0,
+          "before_equals_input": true,
+          "after_equals_input": true,
+          "note": "VAD не нашёл речь → фолбэк: границы не трогаются (честный отказ от обрезки)"
+        }
+      }
+    },
+    "loudness": {
+      "metrics": "out/ab/loudness/metrics.json",
+      "baseline": {
+        "integrated_lufs": -16.7,
+        "true_peak_dbtp": -1.3,
+        "lra": 1.5,
+        "audio_sr": 96000,
+        "items_loudness": {
+          "n_measurable": 34,
+          "min": -22.29,
+          "max": -19.56,
+          "range_lu": 2.73,
+          "std_lu": 0.53,
+          "mean_lufs": -20.99
+        }
+      },
+      "fixed": {
+        "integrated_lufs": -16.0,
+        "true_peak_dbtp": -2.1,
+        "lra": 1.7,
+        "audio_sr": 48000,
+        "items_loudness": {
+          "n_measurable": 35,
+          "min": -20.97,
+          "max": -18.98,
+          "range_lu": 1.99,
+          "std_lu": 0.47,
+          "mean_lufs": -19.72
+        }
+      }
+    },
+    "video": {
+      "zone": "video_double_encode_loop",
+      "encoding": {
+        "baseline": {
+          "video_encode_passes": 2,
+          "preset_crf": "veryfast crf22 -> medium crf20",
+          "clip_encoder": "veryfast/crf22",
+          "final_encoder": "medium/crf20 + AAC 192k",
+          "final_cmd_inputs_stress": 35,
+          "final_cmd_chars_stress": 2751,
+          "video_bitrate_bps": 9946,
+          "container_bytes": 1339118,
+          "time_base": "1/15360",
+          "clips_start_time_0.033": 15
+        },
+        "fixed": {
+          "video_encode_passes": 1,
+          "preset_crf": "veryfast crf22 -> copy",
+          "clip_encoder": "veryfast/crf22",
+          "final_mux": "concat demuxer -c:v copy + AAC 192k -ar 48000 -ac 1",
+          "final_cmd_inputs_stress": 2,
+          "final_cmd_chars_stress": 170,
+          "video_bitrate_bps": 13855,
+          "container_bytes": 1329638,
+          "time_base": "1/30000",
+          "clips_start_time_0.033": 0
+        },
+        "double_encode_measure": {
+          "ref_bytes": 41067038,
+          "pass1_bytes": 1252589,
+          "pass2_bytes": 1397235,
+          "ssim_pass1_vs_ref": 0.965577,
+          "ssim_pass2_vs_ref": 0.965067,
+          "psnr_pass2_vs_pass1_db": 51.817193,
+          "size_growth_pass2_pct": 11.5
+        },
+        "single_pass_proof": {
+          "result_frames": 1659,
+          "concat_clip_frames": 1659,
+          "frames_bit_exact": 1659,
+          "equal": true
+        }
+      },
+      "loop_vs_tpad": {
+        "source": "19427324005040.mp4",
+        "seek_s": 29.5,
+        "target_frames": 90,
+        "baseline": {
+          "command": "-ss 29.5 -stream_loop -1 -i src -t 3.0 (veryfast crf22)",
+          "nb_frames": 89,
+          "start_time": "0.033000",
+          "duration": 2.966667,
+          "scene_changes": [
+            0.633,
+            1.5,
+            1.867,
+            2.1,
+            2.767
+          ]
+        },
+        "fixed": {
+          "command": "render_video_item: -ss 29.5 -t segdur -i src + tpad=stop_mode=clone,trim=end_frame=90",
+          "nb_frames": 90,
+          "start_time": "0.000000",
+          "duration": 3.0,
+          "scene_changes": []
+        },
+        "contact_sheet": "loop_jump_contact_sheet.png"
+      }
+    },
+    "morph": {
+      "metrics": "out/ab/morph/metrics.json",
+      "stress_79": {
+        "baseline": {
+          "asr_lcs": 76,
+          "expected": 79,
+          "match_rate": 0.962,
+          "not_matched": [
+            "празднике",
+            "улыбайся",
+            "привет"
+          ],
+          "asr_text": "сегодня прекрасная погода и мы идем гулять в парк здравствуйте дорогие друзья рады приветствовать вас на нашем праздники спасибо большое за внимание к хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбаясь все будет замечательно раз два три четыре пять начинаем мы играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк привет книги парк при",
+          "clips": 34,
+          "coverage": 1.0
+        },
+        "fixed": {
+          "asr_lcs": 77,
+          "expected": 79,
+          "match_rate": 0.9747,
+          "not_matched": [
+            "празднике",
+            "улыбайся"
+          ],
+          "asr_text": "сегодня прекрасная погода и мы идем гулять в парк здравствуйте дорогие друзья рады приветствовать вас на нашем праздник спасибо большое за внимание к хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбаясь все будет замечательно раз два три четыре пять начинаем мы играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк привет книги парк привет",
+          "clips": 35,
+          "coverage": 1.0
+        }
+      },
+      "root_demo": {
+        "expected_words": [
+          "дела",
+          "все"
+        ],
+        "baseline": {
+          "clips": 2,
+          "duration_s": 0.555,
+          "coverage_tokens": 2,
+          "coverage": 0.1818,
+          "asr_lcs": 0,
+          "asr_text": "сделать путем",
+          "plan": "splice×1\tдела\t1\n  9.913\t10.207\tD:\\splicing\\19427324005040.mp4\nword\tвсе\t1\n  1.920\t2.093\tD:\\splicing\\19427324005040.mp4\n\nMISSING: привет, как, я, сказал, иди, сюда, да, да, хорошо\n"
+        },
+        "fixed": {
+          "clips": 6,
+          "subclips": 14,
+          "duration_s": 2.733,
+          "coverage_tokens": 6,
+          "coverage": 0.5455,
+          "asr_lcs": 1,
+          "asr_text": "привет как дела и люди",
+          "items": [
+            {
+              "text": "привет",
+              "kind": "splice×3"
+            },
+            {
+              "text": "как",
+              "kind": "splice×2"
+            },
+            {
+              "text": "дела",
+              "kind": "splice×1"
+            },
+            {
+              "text": "сказал",
+              "kind": "splice×4"
+            },
+            {
+              "text": "иди",
+              "kind": "splice×3"
+            },
+            {
+              "text": "все",
+              "kind": "word"
+            }
+          ],
+          "skipped_or_missing": [
+            "я",
+            "сюда",
+            "да",
+            "да",
+            "хорошо"
+          ]
+        }
+      },
+      "splice_case": {
+        "baseline": {
+          "asr_text": "все хорошо все хорошо",
+          "lcs": 2,
+          "expected": 2
+        },
+        "fixed": {
+          "asr_text": "все хорошо все хорошо",
+          "lcs": 2,
+          "expected": 2
+        }
+      },
+      "morph_v_vdohnovenie": {
+        "baseline": {
+          "found": [],
+          "note": "в старой БД слова «в» и «вдохновение» отсутствуют: пороги conf 0.90/0.75 и dur 0.12 (B17)",
+          "asr_text": null
+        },
+        "fixed": {
+          "items": [
+            {
+              "text": "в",
+              "kind": "word",
+              "segs": [
+                [
+                  "tts_a.mp4",
+                  13.11,
+                  13.2
+                ]
+              ]
+            },
+            {
+              "text": "вдохновение",
+              "kind": "word",
+              "segs": [
+                [
+                  "tts_c.mp4",
+                  14.04,
+                  15.12
+                ]
+              ]
+            }
+          ],
+          "asr_text": "вдохновение"
+        }
+      }
+    }
+  },
+  "not_confirmed_and_limitations": [
+    "Hard clip ±0.99 (B6): на корпусе 164 строк не подтверждён (0 клипнутых, пик 0.753) — механизм латентный, закрыт потолком 0.85 и alimiter limit=0.75; на стресс-ролике 0 клипнутых.",
+    "B18 (гэпы фраз ≤0.45 с тащат вдохи/музыку): на TTS-корпусе гэпы — тишина (RMS −69.6…−67.9 dBFS), вред не подтверждён; внутренние паузы фраз VAD не чистятся (VAD применяется к целому элементу). На реальном аниме с BGM — остаточный риск.",
+    "Морфология: «празднике»→stem «праздник» (tts_b; слово-префикс берётся целиком со штрафом 0.55), «улыбайся»→срез хвоста (|Δlen|=1, штраф 0.70 + энергоснап) — ASR слышит «праздник»/«улыбаясь», 2/79 не совпали (baseline 3/79). Сборка суффиксов из односимвольных кусков не реализована; запрет подмены целым чужим stem и срез по энерговпадине работают.",
+    "Корневой demo: ASR 3/6 («привет как дела и люди») при покрытии 6/11; «сказал» (splice×4) и «иди» (splice×3) распознаны неверно/не распознаны, «все» не распознано. Это выше baseline (0/2), но splice-слова из коротких кусков остаются менее разборчивы.",
+    "«в вдохновение»: оба слова найдены в плане, но ASR финального ролика слышит только «вдохновение» (краткое «в» 0.09 с Vosk не распознаёт).",
+    "Vosk-индексация слегка нестабильна между запусками (тайминги ±3 мс, conf ±0.001–0.03) — монтажный лист детерминирован при фиксированной БД; после переиндексации возможны отличия.",
+    "AAC-кодек: декодированный пик может превышать пик master (0.763 vs 0.750), но < 1.0; ebur128 TP = −2.1 dBTP ≤ −1.5.",
+    "Миграция: при переносе/смене пути уже проиндексированного файла старые строки words остаются сиротами (в корне путь не менялся; на реальной БД не проявилось).",
+    "Плавающая задержка alimiter (lookahead 5 мс) устранена параметром latency=1; встроенный QC проверяет кросс-корреляцию master.wav vs audio.wav (master_lag_samples=0)."
+  ]
+}

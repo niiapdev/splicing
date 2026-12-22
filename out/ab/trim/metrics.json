@@ -1,0 +1,45 @@
+{
+  "a_fricative": {
+    "input_ms": 390.0,
+    "before_ms": 319.5,
+    "after_ms": 390.0,
+    "sr": 48000,
+    "fricative_true_ms": 90.0,
+    "fricative_kept_before_ms": 19.5,
+    "fricative_kept_after_ms": 90.0,
+    "asr_note": "синтетический тон+шум, ASR неприменим"
+  },
+  "b_real_speech_music": {
+    "input_ms": 3610.0,
+    "before_ms": 3610.0,
+    "after_ms": 2945.0,
+    "sr": 48000,
+    "speech_true_bounds_s": [
+      0.5,
+      3.11
+    ],
+    "speech_true_ms": 2610.0,
+    "speech_found_in_after_at_s": 0.115,
+    "speech_corr_after": 0.99335,
+    "music_before_ms": 1000.0,
+    "music_after_ms": 335.0,
+    "music_removed_pct": 66.5,
+    "music_rms_first_100ms_input": 0.0224,
+    "music_rms_first_100ms_before": 0.0224,
+    "music_rms_first_100ms_after": 0.0161,
+    "asr_input": "собрались здесь чтобы сказать",
+    "asr_before": "собрались здесь чтобы сказать",
+    "asr_after": "собрались здесь чтобы сказать"
+  },
+  "c_synth_music": {
+    "input_ms": 1300.0,
+    "before_ms": 1300.0,
+    "after_ms": 1300.0,
+    "sr": 48000,
+    "vad_max_prob": 0.4204,
+    "vad_speech_frames": 0,
+    "before_equals_input": true,
+    "after_equals_input": true,
+    "note": "VAD не нашёл речь → фолбэк: границы не трогаются (честный отказ от обрезки)"
+  }
+}
