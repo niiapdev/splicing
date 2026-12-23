@@ -1,0 +1,1631 @@
+{
+ "version": 4,
+ "seed": 0,
+ "text": "добро пожаловать в anisub мы публикуем аниме с английскими субтитрами наши субтитры создаются путем перевода русских субтитров на английский язык чтобы сделать просмотр доступнее для англоязычных зрителей и всех кто изучает английский в нашей группе вы найдете аниме с английскими субтитрами качественный перевод на английский язык регулярные публикации новых серий и фильмов удобные и читаемые субтитры подписывайтесь на anisub и приятного просмотра",
+ "input_tokens": [
+  "добро",
+  "пожаловать",
+  "в",
+  "anisub",
+  "мы",
+  "публикуем",
+  "аниме",
+  "с",
+  "английскими",
+  "субтитрами",
+  "наши",
+  "субтитры",
+  "создаются",
+  "путем",
+  "перевода",
+  "русских",
+  "субтитров",
+  "на",
+  "английский",
+  "язык",
+  "чтобы",
+  "сделать",
+  "просмотр",
+  "доступнее",
+  "для",
+  "англоязычных",
+  "зрителей",
+  "и",
+  "всех",
+  "кто",
+  "изучает",
+  "английский",
+  "в",
+  "нашей",
+  "группе",
+  "вы",
+  "найдете",
+  "аниме",
+  "с",
+  "английскими",
+  "субтитрами",
+  "качественный",
+  "перевод",
+  "на",
+  "английский",
+  "язык",
+  "регулярные",
+  "публикации",
+  "новых",
+  "серий",
+  "и",
+  "фильмов",
+  "удобные",
+  "и",
+  "читаемые",
+  "субтитры",
+  "подписывайтесь",
+  "на",
+  "anisub",
+  "и",
+  "приятного",
+  "просмотра"
+ ],
+ "plan_tokens": [
+  "добро",
+  "пожаловать",
+  "мы",
+  "публикуем",
+  "аниме",
+  "английскими",
+  "субтитрами",
+  "наши",
+  "субтитры",
+  "создаются",
+  "путем",
+  "перевода",
+  "русских",
+  "субтитров",
+  "на",
+  "английский",
+  "язык",
+  "чтобы",
+  "сделать",
+  "просмотр",
+  "для",
+  "зрителей",
+  "и",
+  "всех",
+  "кто",
+  "изучает",
+  "английский",
+  "группе",
+  "вы",
+  "найдете",
+  "аниме",
+  "английскими",
+  "субтитрами",
+  "перевод",
+  "на",
+  "английский",
+  "язык",
+  "регулярные",
+  "новых",
+  "серий",
+  "и",
+  "удобные",
+  "и",
+  "читаемые",
+  "субтитры",
+  "на",
+  "и",
+  "приятного",
+  "просмотра"
+ ],
+ "skipped": [
+  "в",
+  "anisub",
+  "с",
+  "доступнее",
+  "англоязычных",
+  "в",
+  "нашей",
+  "с",
+  "качественный",
+  "публикации",
+  "фильмов",
+  "подписывайтесь",
+  "anisub"
+ ],
+ "fps": 30,
+ "sr": 48000,
+ "samples_per_frame": 1600,
+ "items": [
+  {
+   "text": "добро пожаловать",
+   "tokens": [
+    "добро",
+    "пожаловать"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 0.0,
+     "b": 1.11
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.07,
+   "start_sample": 0,
+   "end_sample": 51360,
+   "timeline_end_sample": 59040,
+   "frame_start": 0,
+   "frame_end": 37,
+   "piece_bounds": [
+    0,
+    51360
+   ]
+  },
+  {
+   "text": "мы",
+   "tokens": [
+    "мы"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 1.293,
+     "b": 1.44
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.12,
+   "start_sample": 59040,
+   "end_sample": 64800,
+   "timeline_end_sample": 68640,
+   "frame_start": 37,
+   "frame_end": 43,
+   "piece_bounds": [
+    0,
+    5760
+   ]
+  },
+  {
+   "text": "публикуем",
+   "tokens": [
+    "публикуем"
+   ],
+   "kind": "stem(публику)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 1.448,
+     "b": 1.92
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.457021,
+   "start_sample": 68640,
+   "end_sample": 90577,
+   "timeline_end_sample": 94417,
+   "frame_start": 43,
+   "frame_end": 59,
+   "piece_bounds": [
+    0,
+    21937
+   ]
+  },
+  {
+   "text": "аниме",
+   "tokens": [
+    "аниме"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 5.604,
+     "b": 5.83
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 2.39,
+     "b": 2.5
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.330958,
+   "start_sample": 94417,
+   "end_sample": 110303,
+   "timeline_end_sample": 114143,
+   "frame_start": 59,
+   "frame_end": 71,
+   "piece_bounds": [
+    0,
+    10735,
+    15886
+   ]
+  },
+  {
+   "text": "английскими",
+   "tokens": [
+    "английскими"
+   ],
+   "kind": "slice(английский->английскими)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 21.27,
+     "b": 21.79
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.505,
+   "start_sample": 114143,
+   "end_sample": 138383,
+   "timeline_end_sample": 142223,
+   "frame_start": 71,
+   "frame_end": 89,
+   "piece_bounds": [
+    0,
+    24240
+   ]
+  },
+  {
+   "text": "субтитрами",
+   "tokens": [
+    "субтитрами"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 19.17,
+     "b": 19.74
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.57,
+   "start_sample": 142223,
+   "end_sample": 169583,
+   "timeline_end_sample": 173423,
+   "frame_start": 89,
+   "frame_end": 108,
+   "piece_bounds": [
+    0,
+    27360
+   ]
+  },
+  {
+   "text": "наши",
+   "tokens": [
+    "наши"
+   ],
+   "kind": "splice×3",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 21.06,
+     "b": 21.18
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 26.874,
+     "b": 26.98
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 28.56,
+     "b": 28.89
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.525625,
+   "start_sample": 173423,
+   "end_sample": 198653,
+   "timeline_end_sample": 202493,
+   "frame_start": 108,
+   "frame_end": 127,
+   "piece_bounds": [
+    0,
+    4680,
+    9511,
+    25230
+   ]
+  },
+  {
+   "text": "субтитры",
+   "tokens": [
+    "субтитры"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 7.38,
+     "b": 7.89
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.51,
+   "start_sample": 202493,
+   "end_sample": 226973,
+   "timeline_end_sample": 230813,
+   "frame_start": 127,
+   "frame_end": 144,
+   "piece_bounds": [
+    0,
+    24480
+   ]
+  },
+  {
+   "text": "создаются",
+   "tokens": [
+    "создаются"
+   ],
+   "kind": "slice(создание->создаются)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 5.4,
+     "b": 5.83
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.430021,
+   "start_sample": 230813,
+   "end_sample": 251454,
+   "timeline_end_sample": 255294,
+   "frame_start": 144,
+   "frame_end": 160,
+   "piece_bounds": [
+    0,
+    20641
+   ]
+  },
+  {
+   "text": "путем перевода",
+   "tokens": [
+    "путем",
+    "перевода"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 5.88,
+     "b": 6.9
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 0.975,
+   "start_sample": 255294,
+   "end_sample": 302094,
+   "timeline_end_sample": 309774,
+   "frame_start": 160,
+   "frame_end": 194,
+   "piece_bounds": [
+    0,
+    46800
+   ]
+  },
+  {
+   "text": "русских",
+   "tokens": [
+    "русских"
+   ],
+   "kind": "slice(русские->русских)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 6.99,
+     "b": 7.286
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.295958,
+   "start_sample": 309774,
+   "end_sample": 323980,
+   "timeline_end_sample": 327820,
+   "frame_start": 194,
+   "frame_end": 205,
+   "piece_bounds": [
+    0,
+    14206
+   ]
+  },
+  {
+   "text": "субтитров на",
+   "tokens": [
+    "субтитров",
+    "на"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 4.77,
+     "b": 5.4
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 0.63,
+   "start_sample": 327820,
+   "end_sample": 358060,
+   "timeline_end_sample": 365740,
+   "frame_start": 205,
+   "frame_end": 229,
+   "piece_bounds": [
+    0,
+    30240
+   ]
+  },
+  {
+   "text": "английский язык чтобы сделать",
+   "tokens": [
+    "английский",
+    "язык",
+    "чтобы",
+    "сделать"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 8.25,
+     "b": 10.313
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 2.01,
+   "start_sample": 365740,
+   "end_sample": 462220,
+   "timeline_end_sample": 469900,
+   "frame_start": 229,
+   "frame_end": 294,
+   "piece_bounds": [
+    0,
+    96480
+   ]
+  },
+  {
+   "text": "просмотр",
+   "tokens": [
+    "просмотр"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 10.41,
+     "b": 10.803
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.375,
+   "start_sample": 469900,
+   "end_sample": 487900,
+   "timeline_end_sample": 491740,
+   "frame_start": 294,
+   "frame_end": 307,
+   "piece_bounds": [
+    0,
+    18000
+   ]
+  },
+  {
+   "text": "для",
+   "tokens": [
+    "для"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 17.333,
+     "b": 17.52
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 22.781,
+     "b": 23.066
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.467771,
+   "start_sample": 491740,
+   "end_sample": 514193,
+   "timeline_end_sample": 518033,
+   "frame_start": 307,
+   "frame_end": 324,
+   "piece_bounds": [
+    0,
+    8878,
+    22453
+   ]
+  },
+  {
+   "text": "зрителей",
+   "tokens": [
+    "зрителей"
+   ],
+   "kind": "slice(зрителя->зрителей)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 12.9,
+     "b": 13.39
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.490021,
+   "start_sample": 518033,
+   "end_sample": 541554,
+   "timeline_end_sample": 545394,
+   "frame_start": 324,
+   "frame_end": 341,
+   "piece_bounds": [
+    0,
+    23521
+   ]
+  },
+  {
+   "text": "и всех кто изучает",
+   "tokens": [
+    "и",
+    "всех",
+    "кто",
+    "изучает"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 13.56,
+     "b": 15.03
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.47,
+   "start_sample": 545394,
+   "end_sample": 615954,
+   "timeline_end_sample": 623634,
+   "frame_start": 341,
+   "frame_end": 390,
+   "piece_bounds": [
+    0,
+    70560
+   ]
+  },
+  {
+   "text": "английский",
+   "tokens": [
+    "английский"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 21.27,
+     "b": 21.84
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.555021,
+   "start_sample": 623634,
+   "end_sample": 650275,
+   "timeline_end_sample": 654115,
+   "frame_start": 390,
+   "frame_end": 409,
+   "piece_bounds": [
+    0,
+    26641
+   ]
+  },
+  {
+   "text": "группе",
+   "tokens": [
+    "группе"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 16.5,
+     "b": 16.89
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.36,
+   "start_sample": 654115,
+   "end_sample": 671395,
+   "timeline_end_sample": 675235,
+   "frame_start": 409,
+   "frame_end": 422,
+   "piece_bounds": [
+    0,
+    17280
+   ]
+  },
+  {
+   "text": "вы",
+   "tokens": [
+    "вы"
+   ],
+   "kind": "splice×1",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 24.395,
+     "b": 24.573
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.178104,
+   "start_sample": 675235,
+   "end_sample": 683784,
+   "timeline_end_sample": 687624,
+   "frame_start": 422,
+   "frame_end": 430,
+   "piece_bounds": [
+    0,
+    8549
+   ]
+  },
+  {
+   "text": "найдете",
+   "tokens": [
+    "найдете"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 17.112,
+     "b": 17.76
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.633,
+   "start_sample": 687624,
+   "end_sample": 718008,
+   "timeline_end_sample": 721848,
+   "frame_start": 430,
+   "frame_end": 451,
+   "piece_bounds": [
+    0,
+    30384
+   ]
+  },
+  {
+   "text": "аниме",
+   "tokens": [
+    "аниме"
+   ],
+   "kind": "splice×2",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 11.64,
+     "b": 11.84
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 2.34,
+     "b": 2.5
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.355312,
+   "start_sample": 721848,
+   "end_sample": 738903,
+   "timeline_end_sample": 742743,
+   "frame_start": 451,
+   "frame_end": 464,
+   "piece_bounds": [
+    0,
+    9502,
+    17055
+   ]
+  },
+  {
+   "text": "английскими",
+   "tokens": [
+    "английскими"
+   ],
+   "kind": "slice(английский->английскими)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 8.25,
+     "b": 8.68
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.43,
+   "start_sample": 742743,
+   "end_sample": 763383,
+   "timeline_end_sample": 767223,
+   "frame_start": 464,
+   "frame_end": 480,
+   "piece_bounds": [
+    0,
+    20640
+   ]
+  },
+  {
+   "text": "субтитрами",
+   "tokens": [
+    "субтитрами"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 3.72,
+     "b": 4.26
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.539979,
+   "start_sample": 767223,
+   "end_sample": 793142,
+   "timeline_end_sample": 796982,
+   "frame_start": 480,
+   "frame_end": 498,
+   "piece_bounds": [
+    0,
+    25919
+   ]
+  },
+  {
+   "text": "перевод на английский язык",
+   "tokens": [
+    "перевод",
+    "на",
+    "английский",
+    "язык"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 20.67,
+     "b": 22.47
+    }
+   ],
+   "pause_after": 0.16,
+   "gap": 0.16,
+   "audio_dur": 1.79,
+   "start_sample": 796982,
+   "end_sample": 882902,
+   "timeline_end_sample": 890582,
+   "frame_start": 498,
+   "frame_end": 557,
+   "piece_bounds": [
+    0,
+    85920
+   ]
+  },
+  {
+   "text": "регулярные",
+   "tokens": [
+    "регулярные"
+   ],
+   "kind": "slice(регулярными->регулярные)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 22.59,
+     "b": 23.35
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.76,
+   "start_sample": 890582,
+   "end_sample": 927062,
+   "timeline_end_sample": 930902,
+   "frame_start": 557,
+   "frame_end": 582,
+   "piece_bounds": [
+    0,
+    36480
+   ]
+  },
+  {
+   "text": "новых",
+   "tokens": [
+    "новых"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 24.227,
+     "b": 24.623
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.38,
+   "start_sample": 930902,
+   "end_sample": 949142,
+   "timeline_end_sample": 952982,
+   "frame_start": 582,
+   "frame_end": 596,
+   "piece_bounds": [
+    0,
+    18240
+   ]
+  },
+  {
+   "text": "серий",
+   "tokens": [
+    "серий"
+   ],
+   "kind": "splice×3",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 1.97,
+     "b": 2.093
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 28.972,
+     "b": 29.18
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 21.47,
+     "b": 21.613
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.456958,
+   "start_sample": 952982,
+   "end_sample": 974916,
+   "timeline_end_sample": 978756,
+   "frame_start": 596,
+   "frame_end": 612,
+   "piece_bounds": [
+    0,
+    5400,
+    15168,
+    21934
+   ]
+  },
+  {
+   "text": "и",
+   "tokens": [
+    "и"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 25.11,
+     "b": 25.26
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.105,
+   "start_sample": 978756,
+   "end_sample": 983796,
+   "timeline_end_sample": 987636,
+   "frame_start": 612,
+   "frame_end": 617,
+   "piece_bounds": [
+    0,
+    5040
+   ]
+  },
+  {
+   "text": "удобные",
+   "tokens": [
+    "удобные"
+   ],
+   "kind": "splice×4",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 1.828,
+     "b": 1.92
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 0.0,
+     "b": 0.232
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 23.106,
+     "b": 23.35
+    },
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 7.279,
+     "b": 7.38
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.622833,
+   "start_sample": 987636,
+   "end_sample": 1017532,
+   "timeline_end_sample": 1021372,
+   "frame_start": 617,
+   "frame_end": 638,
+   "piece_bounds": [
+    0,
+    4301,
+    13671,
+    25144,
+    29896
+   ]
+  },
+  {
+   "text": "и",
+   "tokens": [
+    "и"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 13.56,
+     "b": 13.71
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.125,
+   "start_sample": 1021372,
+   "end_sample": 1027372,
+   "timeline_end_sample": 1031212,
+   "frame_start": 638,
+   "frame_end": 645,
+   "piece_bounds": [
+    0,
+    6000
+   ]
+  },
+  {
+   "text": "читаемые",
+   "tokens": [
+    "читаемые"
+   ],
+   "kind": "slice(читаешь->читаемые)",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 26.43,
+     "b": 26.98
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.55,
+   "start_sample": 1031212,
+   "end_sample": 1057612,
+   "timeline_end_sample": 1061452,
+   "frame_start": 645,
+   "frame_end": 663,
+   "piece_bounds": [
+    0,
+    26400
+   ]
+  },
+  {
+   "text": "субтитры",
+   "tokens": [
+    "субтитры"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 7.38,
+     "b": 7.89
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.51,
+   "start_sample": 1061452,
+   "end_sample": 1085932,
+   "timeline_end_sample": 1089772,
+   "frame_start": 663,
+   "frame_end": 681,
+   "piece_bounds": [
+    0,
+    24480
+   ]
+  },
+  {
+   "text": "на",
+   "tokens": [
+    "на"
+   ],
+   "kind": "word",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 5.31,
+     "b": 5.4
+    }
+   ],
+   "pause_after": 0.08,
+   "gap": 0.08,
+   "audio_dur": 0.08,
+   "start_sample": 1089772,
+   "end_sample": 1093612,
+   "timeline_end_sample": 1097452,
+   "frame_start": 681,
+   "frame_end": 686,
+   "piece_bounds": [
+    0,
+    3840
+   ]
+  },
+  {
+   "text": "и приятного просмотра",
+   "tokens": [
+    "и",
+    "приятного",
+    "просмотра"
+   ],
+   "kind": "phrase",
+   "segs": [
+    {
+     "file": "D:\\splicing\\19427324005040.mp4",
+     "a": 28.56,
+     "b": 30.12
+    }
+   ],
+   "pause_after": 0.0,
+   "gap": 0.0,
+   "audio_dur": 1.541313,
+   "start_sample": 1097452,
+   "end_sample": 1171435,
+   "timeline_end_sample": 1172800,
+   "frame_start": 686,
+   "frame_end": 733,
+   "piece_bounds": [
+    0,
+    73983
+   ]
+  }
+ ],
+ "subclips": [
+  {
+   "item": 0,
+   "piece": 0,
+   "frames": 37,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 0.0,
+    "b": 1.11
+   }
+  },
+  {
+   "item": 1,
+   "piece": 0,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 1.293,
+    "b": 1.44
+   }
+  },
+  {
+   "item": 2,
+   "piece": 0,
+   "frames": 16,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 1.448,
+    "b": 1.92
+   }
+  },
+  {
+   "item": 3,
+   "piece": 0,
+   "frames": 7,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 5.604,
+    "b": 5.83
+   }
+  },
+  {
+   "item": 3,
+   "piece": 1,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 2.39,
+    "b": 2.5
+   }
+  },
+  {
+   "item": 4,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 21.27,
+    "b": 21.79
+   }
+  },
+  {
+   "item": 5,
+   "piece": 0,
+   "frames": 19,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 19.17,
+    "b": 19.74
+   }
+  },
+  {
+   "item": 6,
+   "piece": 0,
+   "frames": 3,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 21.06,
+    "b": 21.18
+   }
+  },
+  {
+   "item": 6,
+   "piece": 1,
+   "frames": 3,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 26.874,
+    "b": 26.98
+   }
+  },
+  {
+   "item": 6,
+   "piece": 2,
+   "frames": 13,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 28.56,
+    "b": 28.89
+   }
+  },
+  {
+   "item": 7,
+   "piece": 0,
+   "frames": 17,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 7.38,
+    "b": 7.89
+   }
+  },
+  {
+   "item": 8,
+   "piece": 0,
+   "frames": 16,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 5.4,
+    "b": 5.83
+   }
+  },
+  {
+   "item": 9,
+   "piece": 0,
+   "frames": 34,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 5.88,
+    "b": 6.9
+   }
+  },
+  {
+   "item": 10,
+   "piece": 0,
+   "frames": 11,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 6.99,
+    "b": 7.286
+   }
+  },
+  {
+   "item": 11,
+   "piece": 0,
+   "frames": 24,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 4.77,
+    "b": 5.4
+   }
+  },
+  {
+   "item": 12,
+   "piece": 0,
+   "frames": 65,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 8.25,
+    "b": 10.313
+   }
+  },
+  {
+   "item": 13,
+   "piece": 0,
+   "frames": 13,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 10.41,
+    "b": 10.803
+   }
+  },
+  {
+   "item": 14,
+   "piece": 0,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 17.333,
+    "b": 17.52
+   }
+  },
+  {
+   "item": 14,
+   "piece": 1,
+   "frames": 11,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 22.781,
+    "b": 23.066
+   }
+  },
+  {
+   "item": 15,
+   "piece": 0,
+   "frames": 17,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 12.9,
+    "b": 13.39
+   }
+  },
+  {
+   "item": 16,
+   "piece": 0,
+   "frames": 49,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 13.56,
+    "b": 15.03
+   }
+  },
+  {
+   "item": 17,
+   "piece": 0,
+   "frames": 19,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 21.27,
+    "b": 21.84
+   }
+  },
+  {
+   "item": 18,
+   "piece": 0,
+   "frames": 13,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 16.5,
+    "b": 16.89
+   }
+  },
+  {
+   "item": 19,
+   "piece": 0,
+   "frames": 8,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 24.395,
+    "b": 24.573
+   }
+  },
+  {
+   "item": 20,
+   "piece": 0,
+   "frames": 21,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 17.112,
+    "b": 17.76
+   }
+  },
+  {
+   "item": 21,
+   "piece": 0,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 11.64,
+    "b": 11.84
+   }
+  },
+  {
+   "item": 21,
+   "piece": 1,
+   "frames": 7,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 2.34,
+    "b": 2.5
+   }
+  },
+  {
+   "item": 22,
+   "piece": 0,
+   "frames": 16,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 8.25,
+    "b": 8.68
+   }
+  },
+  {
+   "item": 23,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 3.72,
+    "b": 4.26
+   }
+  },
+  {
+   "item": 24,
+   "piece": 0,
+   "frames": 59,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 20.67,
+    "b": 22.47
+   }
+  },
+  {
+   "item": 25,
+   "piece": 0,
+   "frames": 25,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 22.59,
+    "b": 23.35
+   }
+  },
+  {
+   "item": 26,
+   "piece": 0,
+   "frames": 14,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 24.227,
+    "b": 24.623
+   }
+  },
+  {
+   "item": 27,
+   "piece": 0,
+   "frames": 3,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 1.97,
+    "b": 2.093
+   }
+  },
+  {
+   "item": 27,
+   "piece": 1,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 28.972,
+    "b": 29.18
+   }
+  },
+  {
+   "item": 27,
+   "piece": 2,
+   "frames": 7,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 21.47,
+    "b": 21.613
+   }
+  },
+  {
+   "item": 28,
+   "piece": 0,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 25.11,
+    "b": 25.26
+   }
+  },
+  {
+   "item": 29,
+   "piece": 0,
+   "frames": 3,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 1.828,
+    "b": 1.92
+   }
+  },
+  {
+   "item": 29,
+   "piece": 1,
+   "frames": 6,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 0.0,
+    "b": 0.232
+   }
+  },
+  {
+   "item": 29,
+   "piece": 2,
+   "frames": 7,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 23.106,
+    "b": 23.35
+   }
+  },
+  {
+   "item": 29,
+   "piece": 3,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 7.279,
+    "b": 7.38
+   }
+  },
+  {
+   "item": 30,
+   "piece": 0,
+   "frames": 7,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 13.56,
+    "b": 13.71
+   }
+  },
+  {
+   "item": 31,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 26.43,
+    "b": 26.98
+   }
+  },
+  {
+   "item": 32,
+   "piece": 0,
+   "frames": 18,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 7.38,
+    "b": 7.89
+   }
+  },
+  {
+   "item": 33,
+   "piece": 0,
+   "frames": 5,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 5.31,
+    "b": 5.4
+   }
+  },
+  {
+   "item": 34,
+   "piece": 0,
+   "frames": 47,
+   "seg": {
+    "file": "D:\\splicing\\19427324005040.mp4",
+    "a": 28.56,
+    "b": 30.12
+   }
+  }
+ ],
+ "joints": [
+  {
+   "sample": 105152,
+   "item": 3,
+   "piece": 0
+  },
+  {
+   "sample": 178103,
+   "item": 6,
+   "piece": 0
+  },
+  {
+   "sample": 182934,
+   "item": 6,
+   "piece": 1
+  },
+  {
+   "sample": 500618,
+   "item": 14,
+   "piece": 0
+  },
+  {
+   "sample": 731350,
+   "item": 21,
+   "piece": 0
+  },
+  {
+   "sample": 958382,
+   "item": 27,
+   "piece": 0
+  },
+  {
+   "sample": 968150,
+   "item": 27,
+   "piece": 1
+  },
+  {
+   "sample": 991937,
+   "item": 29,
+   "piece": 0
+  },
+  {
+   "sample": 1001307,
+   "item": 29,
+   "piece": 1
+  },
+  {
+   "sample": 1012780,
+   "item": 29,
+   "piece": 2
+  }
+ ],
+ "total_frames": 733,
+ "total_duration": 24.433333333333334,
+ "total_audio_samples": 1172800
+}

@@ -84,9 +84,9 @@ PUNCT_PAUSE = [("...", 0.40), ("…", 0.40), ("?", 0.34), ("!", 0.34), (".", 0.3
 USE_STEM = True
 USE_SLICE = True
 USE_SPLICE = True
-SPLICE_MIN_LEN = 1
-SPLICE_MIN_DUR = 0.07
-SPLICE_MAX_PIECES = 4
+SPLICE_MIN_LEN = 2
+SPLICE_MIN_DUR = 0.10
+SPLICE_MAX_PIECES = 2
 PHRASE_MAX_GAP = 0.45
 LOUDNORM = True
 FINAL_LUFS, FINAL_TP = -16.0, -1.5
@@ -138,6 +138,37 @@ def _base_name(path):
     return str(path).replace("\\", "/").rstrip("/").split("/")[-1]
 
 
+_GEN_DIRS = {"out", "output", "outputs", "tmp", "temp"}
+_GEN_NAME_RE = re.compile(
+    r"^(?:result(?:[_.-].*)?|c\d+|v\d+|part\d+|clip\d+)\.(?:mp4|mkv|avi|mov|m4v|ts)$", re.I)
+
+
+def _rel_path(path):
+    """Относительный путь для логов (от ROOT), чтобы было видно, откуда файл."""
+    try:
+        return Path(path).resolve().relative_to(ROOT.resolve()).as_posix()
+    except Exception:
+        return str(path)
+
+
+def _is_generated_output(p):
+    """Отсекает старые результаты рендера, лежащие внутри библиотеки:
+    out/msg_*/c*.mp4, v*.mp4, result*.mp4 и т.п. Их нельзя индексировать
+    как исходники (иначе монтаж строится из обрывков прежних роликов)."""
+    p = Path(p)
+    try:
+        parts = p.resolve().relative_to(ROOT.resolve()).parts
+    except Exception:
+        parts = p.parts
+    dirs = [x.lower() for x in parts[:-1]]
+    if any(d in _GEN_DIRS or d.startswith("msg_") or d == "video_message" for d in dirs):
+        return True
+    low = p.name.lower()
+    if "result" in low or "video_message" in low:
+        return True
+    return bool(_GEN_NAME_RE.match(p.name))
+
+
 def sh(c):
     return subprocess.run(c, capture_output=True, text=True,
                           encoding="utf-8", errors="replace")
@@ -164,9 +195,27 @@ def db():
 
 
 def videos():
-    return [p for p in sorted(ROOT.rglob("*"))
-            if p.suffix.lower() in VID and OUT not in p.parents
-            and "result" not in p.name and "video_message" not in str(p)]
+    out_res = None
+    try:
+        out_res = OUT.resolve()
+    except OSError:
+        pass
+    res = []
+    for p in sorted(ROOT.rglob("*")):
+        if p.suffix.lower() not in VID:
+            continue
+        try:
+            pr = p.resolve()
+            if out_res is not None and (pr == out_res or out_res in pr.parents):
+                continue
+            if not p.is_file() or p.stat().st_size <= 0:
+                continue
+        except OSError:
+            continue
+        if _is_generated_output(p):
+            continue
+        res.append(p)
+    return res
 
 
 # ─── индексация ──────────────────────────────────────────────────────────
@@ -267,6 +316,14 @@ def _sig_from_file(path):
 
 def grab(path):
     from vosk import KaldiRecognizer
+    rel = _rel_path(path)
+    try:
+        if not Path(path).is_file() or Path(path).stat().st_size <= 0:
+            print(f"  [!] пропуск (файла нет или 0 байт): {rel}", flush=True)
+            return str(path), None, 0.0, b"", 0.0
+    except OSError:
+        print(f"  [!] пропуск (файл недоступен): {rel}", flush=True)
+        return str(path), None, 0.0, b"", 0.0
     d = sh(["ffprobe", "-v", "error", "-show_entries", "format=duration",
             "-of", "csv=p=0", str(path)]).stdout.strip()
     try:
@@ -274,7 +331,7 @@ def grab(path):
     except ValueError:
         dur = 0.0
     total = dur / 60
-    print(f"  [>] старт: {Path(path).name[:55]} ({total:.0f} мин)", flush=True)
+    print(f"  [>] старт: {rel} ({total:.0f} мин)", flush=True)
     rec = KaldiRecognizer(MODEL, 16000); rec.SetWords(True)
     p = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-i", str(path), "-vn", "-ac", "1",
@@ -300,12 +357,19 @@ def grab(path):
             head.extend(buf[: head_need - len(head)])
         fed += len(buf); sec = fed / 32000
         if sec >= mark:
-            print(f"      {Path(path).name[:35]}: {sec/60:.1f}/{total:.0f} мин, слов {len(rows)}",
+            print(f"      {rel}: {sec/60:.1f}/{total:.0f} мин, слов {len(rows)}",
                   flush=True)
             mark += 120
         if rec.AcceptWaveform(buf): take(rec.Result())
     take(rec.FinalResult())
-    p.stdout.close(); p.wait()
+    p.stdout.close()
+    rc = p.wait()
+
+    # файл не открылся/не декодировался: это НЕ «0 слов», а сбой — не помечаем done
+    if rc != 0 or fed == 0:
+        print(f"  [!] пропуск (ffmpeg не смог декодировать, rc={rc}, байт={fed}): {rel}",
+              flush=True)
+        return str(path), None, 0.0, b"", dur
 
     corr, sig = 0.0, b""
     try:
@@ -314,7 +378,7 @@ def grab(path):
         sv = _sig_from_s16(hb)
         sig = sv.tobytes() if len(sv) else b""
     except Exception as e:
-        print(f"      [!] калибровка/сигнатура {Path(path).name}: {e}", flush=True)
+        print(f"      [!] калибровка/сигнатура {rel}: {e}", flush=True)
     return str(path), rows, float(corr), sig, dur
 
 
@@ -373,6 +437,12 @@ def listen(con, need=None, limit=None):
     try:
         for i in range(0, len(pool), BATCH):
             for path, rows, corr, sig, dur in ex.map(grab, pool[i:i + BATCH]):
+                if rows is None:
+                    # сбой декодирования/пропавший файл: не закрепляем в done,
+                    # чтобы файл можно было переиндексировать после починки
+                    ok_all = False
+                    print(f"  [!] не проиндексирован: {_rel_path(path)}", flush=True)
+                    continue
                 con.execute("DELETE FROM words WHERE file=?", (path,))
                 con.executemany("INSERT INTO words VALUES (?,?,?,?,?)", rows)
                 con.execute("INSERT OR REPLACE INTO done VALUES (?,?)", (path, len(rows)))
@@ -381,7 +451,7 @@ def listen(con, need=None, limit=None):
                 con.execute("INSERT OR REPLACE INTO files_v2 VALUES (?,?,?)",
                             (path, INDEX_VERSION, time.time()))
                 con.commit()
-                print(f"  [+] {Path(path).name[:55]} | слов {len(rows)} | "
+                print(f"  [+] {_rel_path(path)} | слов {len(rows)} | "
                       f"seek_corr {corr*1000:+.1f} мс | {time.time()-t0:.0f}s", flush=True)
             if need and not missing(con, need):
                 print("[i] все слова найдены — дальше не слушаю", flush=True)
@@ -459,6 +529,18 @@ def _sig_for(con, path):
 def _k(f, a, b):
     """Целочисленный ключ сегмента (сэмпловая точность 48 кГц), без коллизий round(…,2)."""
     return (f, int(round(a * SR)), int(round(b * SR)))
+
+
+def _overlaps(used, f, a, b):
+    """Пересекается ли [a, b] файла f с уже занятым сегментом (в т.ч. словом
+    внутри выбранной фразы: ключ фразы — это весь её интервал)."""
+    if not used:
+        return False
+    ka, kb = int(round(a * SR)), int(round(b * SR))
+    for uf, ua, ub in used:
+        if uf == f and ua < kb and ub > ka:
+            return True
+    return False
 
 
 def _cont_bonus(con, ctx, f):
@@ -539,6 +621,8 @@ def pick_word(con, w, used, ctx=None, rng=None):
         (w,)).fetchall()
     if not rows:
         return None
+    free_rows = [r for r in rows if not _overlaps(used, r[0], r[1], r[2])]
+    rows = free_rows or rows          # все вхождения заняты — короткое слово можно повторить
     cands = [(f, a, b, c, _k(f, a, b)) for f, a, b, c in rows]
     cands.sort(key=lambda r: (r[0], r[4][1], r[4][2]))
     best = None
@@ -618,17 +702,21 @@ def _refine_word_cut(f, a, b, t_est, mode, margin_s=0.010):
     return t_cut
 
 
-def find_stem(con, word, used, ctx=None, rng=None):
+def find_stem(con, word, used, ctx=None, rng=None, allow_truncated=False):
     """Морфологический матч без подмены целым чужим словом.
-    * word — префикс w: срез хвоста w по доле + энергетический снап;
-    * w — префикс word (потеряно окончание): берём w целиком (штраф);
-    * одинаковая длина / |Δ|<=1 с другим окончанием: отрезаем хвост w (штраф).
+    * word — префикс w (цель короче): срез хвоста w по доле + энергетический снап;
+    * w — префикс word (Vosk потерял окончание): НЕ берём w целиком, чтобы
+      не терять окончание вслух — оставляем слову шанс собрать хвост через splice;
+      целиком допустимо только как fallback при allow_truncated=True и |Δ|<=1;
+    * одинаковая длина / |Δ|<=1 с другим окончанием: берём w ЦЕЛИКОМ (Vosk часто
+      слышит ту же словоформу иначе: «создание» вместо «создаются»); срез по
+      доле букв здесь режет живой звук и превращает слово в обрубок.
     """
     if not USE_STEM or len(word) < 4:
         return None
     rng = rng or random
     seen, cands = set(), []
-    for cut in range(len(word) - 1, 2, -1):
+    for cut in range(len(word) - 1, 3, -1):  # основа не короче 4 букв (как в v3)
         stem = word[:cut]
         rows = con.execute(
             "SELECT w,file,a,b,conf FROM words WHERE w LIKE ? AND w != ? "
@@ -643,22 +731,25 @@ def find_stem(con, word, used, ctx=None, rng=None):
             if dur < 0.10:
                 continue
             if w.startswith(word) and USE_SLICE:
+                if key in used:
+                    continue
                 ratio = len(word) / len(w)
                 t_est = a + dur * ratio
                 cands.append({"w": w, "f": f, "a": a, "b": b, "conf": c,
                               "mode": "prefix", "t": t_est, "pen": 0.35})
-            elif word.startswith(w) and len(w) >= 4 and len(word) - len(w) <= 2:
-                # потеряно не больше 2 букв окончания (праздник-е); «всех» вместо
-                # «всехорошо» — это подмена другим словом, а не морфология
+            elif word.startswith(w):
+                # источник короче цели: целиком = обрезанное окончание.
+                # В обычном проходе пропускаем (пусть splice добавит хвост).
+                if allow_truncated and len(w) >= 4 and len(word) - len(w) <= 1:
+                    if key in used:
+                        continue
+                    cands.append({"w": w, "f": f, "a": a, "b": b, "conf": c,
+                                  "mode": "whole", "pen": 0.80})
+            elif abs(len(w) - len(word)) <= 1:
                 if key in used:
                     continue
                 cands.append({"w": w, "f": f, "a": a, "b": b, "conf": c,
                               "mode": "whole", "pen": 0.55})
-            elif abs(len(w) - len(word)) <= 1 and USE_SLICE:
-                ratio = max(0.55, min(0.95, len(word) / len(w) * 0.90))
-                t_est = a + dur * ratio
-                cands.append({"w": w, "f": f, "a": a, "b": b, "conf": c,
-                              "mode": "prefix", "t": t_est, "pen": 0.70})
         if len(cands) >= 16:
             break
     if not cands:
@@ -720,16 +811,23 @@ def _refine_piece_times(f, a, b, idx, plen, wlen):
         pa = _refine_word_cut(f, a, b, t0, "start")
         pb = _refine_word_cut(f, a, b, t1, "end")
         pos = 2
-    if pb - pa < min(SPLICE_MIN_DUR, 0.06):
+    if pb - pa < SPLICE_MIN_DUR:
         return None
     return pa, pb, pos
 
 
-def find_piece(con, piece, used, ctx=None, rng=None, prefer_file=None):
-    """Ищет кусок piece: сначала точное слово, затем вхождение в слово с
+def find_piece(con, piece, used, ctx=None, rng=None, prefer_file=None, allow_middle=False):
+    """Ищет кусок piece: сначала точное слово, затем начало/конец слова с
     энергетическим снапом границ. used не мутирует; возвращает
-    (f, pa, pb, key, reused, score) либо None. prefer_file — бонус за тот же
-    файл (для сборки splice из одного голоса)."""
+    (f, pa, pb, key, reused, score, pos) либо None, где pos:
+    0 — точное слово, 1 — начало слова, 2 — конец слова, 3 — середина слова.
+    Куски из СЕРЕДИНЫ чужого слова запрещены (allow_middle=False): именно они
+    в составе сборки давали «франкенштейн»-слова из случайных слогов
+    («наши» из 3 кусков, «удобные» из 4, «дела» из «найдете»+«стрела»).
+    allow_middle=True — только для одиночного вхождения слова внутрь чужого
+    («дела» в «сделать»): один непрерывный кусок, а не склейка. Повтор уже
+    использованного чистого куска допускается со штрафом (как повтор целого
+    слова). prefer_file — бонус за тот же файл."""
     if not piece or len(piece) < SPLICE_MIN_LEN:
         return None
     rng = rng or random
@@ -746,7 +844,7 @@ def find_piece(con, piece, used, ctx=None, rng=None, prefer_file=None):
         if prefer_file and f == prefer_file:
             s += 1.8
         if best is None or s > best[0]:
-            best = (s, (f, a, b, key, reused, s))
+            best = (s, (f, a, b, key, reused, s, 0))
     # вхождения в более длинные слова
     subs = []
     seen = set()
@@ -758,10 +856,15 @@ def find_piece(con, piece, used, ctx=None, rng=None, prefer_file=None):
                 base = 4.0 * c + _cont_bonus(con, ctx, f) - 0.3 - 0.15 * pos_guess
                 if prefer_file and f == prefer_file:
                     base += 1.8
-                subs.append((base, f, a, b, idx, w, c))
+                subs.append((base, f, a, b, idx, w, c, pos_guess))
             idx = w.find(piece, idx + 1)
-    subs.sort(key=lambda t: (-t[0], t[1], int(round(t[2] * 1000)), int(round(t[3] * 1000)), t[4]))
-    for base, f, a, b, idx, w, c in subs[:8]:
+    # начало/конец слова — раньше середины; середина только при allow_middle
+    subs.sort(key=lambda t: (t[7] == 2, -t[0], t[1], int(round(t[2] * 1000)),
+                             int(round(t[3] * 1000)), t[4]))
+    reused_best = None
+    for base, f, a, b, idx, w, c, pos_guess in subs:
+        if pos_guess == 2 and not allow_middle:
+            continue
         sk = (f, int(round(a * 1000)), int(round(b * 1000)), idx, len(piece))
         if sk in seen:
             continue
@@ -770,12 +873,23 @@ def find_piece(con, piece, used, ctx=None, rng=None, prefer_file=None):
         if rt is None:
             continue
         pa, pb, pos = rt
-        key = _k(f, pa, pb)
-        if key in used:
+        if pos == 2 and not allow_middle:   # 0 префикс, 1 суффикс, 2 середина
             continue
+        if pb - pa < SPLICE_MIN_DUR:
+            continue
+        key = _k(f, pa, pb)
         s = base + 0.15 * rng.random()
+        if key in used:
+            sc = s - 3.0
+            cand = (sc, (f, pa, pb, key, True, sc, pos + 1))
+            if reused_best is None or sc > reused_best[0]:
+                reused_best = cand
+            continue
+        cand = (s, (f, pa, pb, key, False, s, pos + 1))
         if best is None or s > best[0]:
-            best = (s, (f, pa, pb, key, False, s))
+            best = cand
+    if best is None:
+        best = reused_best
     return best[1] if best else None
 
 
@@ -784,17 +898,25 @@ def _splice_build(con, word, used, ctx, rng, depth=0, prefer_file=None):
         return []
     if depth >= SPLICE_MAX_PIECES:
         return None
-    for cut in range(len(word), 0, -1):
+    for cut in range(len(word), SPLICE_MIN_LEN - 1, -1):
         prefix = word[:cut]
-        piece = find_piece(con, prefix, used, ctx, rng, prefer_file=prefer_file)
+        # середину чужого слова разрешаем только как ОДИН цельный кусок
+        # (целевое слово целиком входит в слово из БД), не в сборке
+        single = (cut == len(word) and depth == 0)
+        piece = find_piece(con, prefix, used, ctx, rng, prefer_file=prefer_file,
+                           allow_middle=single)
         if not piece:
             continue
-        f, pa, pb, key, reused, score = piece
+        f, pa, pb, key, reused, score, pos = piece
         if prefer_file and f != prefer_file:
             # строгий режим «одного файла»: кусок из чужого файла не берём
             continue
         rest = word[cut:]
         if not rest:
+            # целое слово (один кусок) не должно быть вырезано из середины
+            # чужого слова, если это не одиночное вхождение (single)
+            if pos == 3 and not single:
+                continue
             used.add(key)
             return [piece]
         snap = set(used)
@@ -808,16 +930,18 @@ def _splice_build(con, word, used, ctx, rng, depth=0, prefer_file=None):
 
 
 def splice_word(con, word, used, ctx=None, rng=None):
-    """Сборка слова из кусков. Чтобы не смешивать голоса, пробуем собрать
+    """Сборка слова из кусков: только целые слова, начала и концы слов
+    (середина чужого слова запрещена), 2–3 буквы на кусок, не больше
+    SPLICE_MAX_PIECES кусков. Чтобы не смешивать голоса, пробуем собрать
     всё из одного файла (prefer_file) и выбираем вариант с наименьшим числом
-    файлов; при равенстве — с меньшим числом кусков; детерминированно."""
+    файлов, затем кусков; детерминированно."""
     if not USE_SPLICE or len(word) < SPLICE_MIN_LEN * 2:
         return None
     rng = rng or random
     base = set(used)
     pf_list = [None]
     seen_f = set()
-    for cut in range(len(word) - 1, 0, -1):
+    for cut in range(len(word) - 1, SPLICE_MIN_LEN - 1, -1):
         rows = con.execute("SELECT DISTINCT file FROM words WHERE w=? ORDER BY file",
                            (word[:cut],)).fetchall()
         for (f,) in rows:
@@ -857,6 +981,12 @@ def find_single(con, word, used, ctx=None, rng=None):
             segs = [(p[0], p[1], p[2]) for p in pieces]
             # помечаем used ключами финальных сегментов (уже добавлены внутри)
             return segs, f"splice×{len(segs)}"
+    if USE_STEM:
+        # последний шанс: Vosk потерял 1 букву окончания — берём слово целиком
+        r = find_stem(con, word, used, ctx, rng, allow_truncated=True)
+        if r:
+            f, a, b, kind = r
+            return [(f, a, b)], kind
     return None, None
 
 
@@ -1385,40 +1515,25 @@ def build(con, toks, seed=None, out_dir=None, tag=None):
     elif len(full_audio) > need_samples:
         full_audio = full_audio[:need_samples]
 
-    # 4) субклипы по кускам splice и внутренние стыки
+    # 4) видео: один клип на элемент плана (как в v3), а не на каждый кусок
+    # splice — иначе слово из 2–3 слогов дробит картинку на 2–3 прыжка подряд.
+    # Источник — самый длинный сегмент элемента; звук при этом остаётся
+    # полным (все куски splice), внутренние стыки — только в audio joints.
     subclips, joints = [], []
     for n, it in enumerate(items):
         nf = it["frame_end"] - it["frame_start"]
+        if nf <= 0:
+            continue
         bounds = it["bounds"]
         npieces = len(bounds) - 1
-        piece_frames = []
-        prev_f = it["frame_start"]
-        for k in range(npieces):
-            abs_end = it["start_sample"] + bounds[k + 1]
-            pf_end = int(round(abs_end / SAMPLES_PER_FRAME))
-            lo = prev_f + 1
-            hi = it["frame_end"] - (npieces - 1 - k)
-            pf_end = min(max(pf_end, lo), max(lo, hi))
-            piece_frames.append(pf_end - prev_f)
-            prev_f = pf_end
-        piece_frames[-1] += it["frame_end"] - prev_f
-        if piece_frames[-1] <= 0:
-            piece_frames = [max(1, nf - (npieces - 1))] + [1] * (npieces - 1)
-            piece_frames[-1] += nf - sum(piece_frames)
-        if nf < npieces:
-            # крайний случай: кусков больше, чем кадров — не добавляем кадры
-            piece_frames = [0] * npieces
-            piece_frames[-1] = nf
-        for k, pf in enumerate(piece_frames):
-            seg = it["segs"][k] if k < len(it["segs"]) else it["segs"][-1]
-            if pf > 0:
-                subclips.append({"seg": seg, "frames": int(pf), "item": n, "piece": k})
-            if k < npieces - 1:
-                joints.append({"sample": int(it["start_sample"] + bounds[k + 1]),
-                               "item": n, "piece": k})
+        for k in range(npieces - 1):
+            joints.append({"sample": int(it["start_sample"] + bounds[k + 1]),
+                           "item": n, "piece": k})
+        seg = max(it["segs"], key=lambda s: s[2] - s[1])
+        subclips.append({"seg": seg, "frames": int(nf), "item": n, "piece": 0})
 
     # 5) видео
-    print(f"[i] Режу видео ({len(subclips)} субклипов, {total_frames} кадров, потоков {RENDER_THREADS}x{FFMPEG_THREADS})...",
+    print(f"[i] Режу видео ({len(subclips)} клипов, {total_frames} кадров, потоков {RENDER_THREADS}x{FFMPEG_THREADS})...",
           flush=True)
     clips = [None] * len(subclips)
     with ThreadPoolExecutor(RENDER_THREADS) as ex:
@@ -1493,7 +1608,7 @@ def build(con, toks, seed=None, out_dir=None, tag=None):
         if skip:
             pf.write("\nMISSING: " + ", ".join(skip) + "\n")
     print(f"\n[OK] {res}")
-    print(f"     клипов {len(items)} | субклипов {len(subclips)} | длительность {total_frames / FPS:.3f} c "
+    print(f"     клипов {len(items)} | видеовставок {len(subclips)} | длительность {total_frames / FPS:.3f} c "
           f"| кадров {total_frames} | громкость {mm.get('I')} LUFS, TP {mm.get('TP')} dBTP, "
           f"SR {SR}")
     if AUTO_OPEN and res.exists():

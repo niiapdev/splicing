@@ -1,0 +1,4 @@
+word	в	1
+  13.110	13.200	D:\splicing\out\qc\sandbox\tts_a.mp4
+word	вдохновение	1
+  14.040	15.120	D:\splicing\out\qc\sandbox\tts_c.mp4

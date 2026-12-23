@@ -1,8 +1,9 @@
-# BENCH.md — время рендера, пик RAM и индексация (baseline vs v4)
+# BENCH.md — время рендера, пик RAM и индексация (baseline vs v4 / v4.1)
 
-Дата: 2026-12-21. Все числа — фактические измерения на этой машине (не оценки). Сырые данные:
-`out/qc/bench_baseline.json`, `out/qc/bench_fixed.json`, `out/qc/baseline_qc.json`,
-`out/qc/fixed_qc_final.json`; агрегат — `out/qc_report.json` (блок `bench`).
+Дата: 2026-12-21 (v4), 2026-12-23 (v4.1). Все числа — фактические измерения на этой машине (не оценки).
+Сырые данные: `out/qc/bench_baseline.json`, `out/qc/bench_fixed.json` (v4),
+`out/qc/v41_bench_fixed.json` (v4.1), `out/qc/baseline_qc.json`, `out/qc/fixed_qc_final.json`,
+`out/qc/v41_stress_qc.json`; агрегат — `out/qc_report.json` (блоки `bench`, `v41_post_fix.bench`).
 
 ## 1. Стенд
 
@@ -22,8 +23,9 @@
 - **Сценарий**: стресс-текст `out/qc/stress_text.txt` (79 токенов), песочница
   `out/qc/sandbox/` (5 видео: `19427324005040.mp4` + `tts_a..d.mp4`, БД 188 слов, 1280×720@30).
   Baseline — `out/qc/run_baseline_stress.py` (оригинальный `qqqf.py` из `out/baseline/sandbox/`),
-  fixed — `out/qc/run_fixed_stress.py 0` (seed 0, `qqqf.py` v4). Порядок запуска: baseline, затем fixed;
-  оба — «холодный» старт процесса (Vosk-модель и ONNX-сессия загружаются внутри).
+  fixed — `out/qc/run_fixed_stress.py 0` (seed 0, `qqqf.py` v4; для v4.1 — тот же скрипт, БД-копия и
+  отдельный `QWN_OUT`, чтобы не перезаписать 5 исторических `plan.json`). Порядок запуска: baseline, затем
+  fixed; оба — «холодный» старт процесса (Vosk-модель и ONNX-сессия загружаются внутри).
 - **Таймер**: `out/qc/run_timed.py` запускает сценарий как подпроцесс, внешний `WALL` — по
   `perf_counter` вокруг процесса, `ELAPSED` — собственный таймер рендера (`build`), печатаемый
   скриптом (только рендер, без импорта модулей и чтения БД).
@@ -53,6 +55,30 @@
 `c317ef47f3266bcc…`, 28 390 байт), QC-метрики совпали: 35 клипов, 1659 кадров, I=−16.0 LUFS,
 TP=−2.1 dBTP, дрейф конца 0.0 мс, макс. дрейф границ 16.667 мс, клипнутых 0, ASR LCS 77/79.
 
+### 3.1. v4.1 (финальный код, 2026-12-23)
+
+`out/qc/v41_bench_fixed.json`: `python out/qc/run_timed.py out/qc/v41_bench_fixed.json -- python out/qc/run_fixed_stress.py 0`
+при `QWN_ROOT=out/qc/sandbox`, копия БД `out/repro/v41_bench.sqlite`, `QWN_OUT=out/repro/v41_bench`
+(песочница `out/qc/sandbox/out` и 5 исторических `plan.json` не тронуты).
+
+| Метрика | baseline | v4 (`msg_1797833960`) | **v4.1 (`msg_1798001548`)** | v4.1 / baseline |
+|---|---:|---:|---:|---:|
+| `ELAPSED`, с | 15.432 | 13.968 | **13.781** | **0.893×** |
+| `WALL`, с | 15.786 | 14.374 | **14.187** | 0.899× |
+| `PEAK_TREE_RSS`, МБ | 882.1 | 569.9 | **566.4** | **0.642×** |
+| элементов / видеовставок | 34 / 34 | 35 / 35 | **35 / 35** | 35 клипов |
+| кадров видео | 1615 | 1659 | **1661** | 55.367 с |
+| проходов кодирования видео | 2 | 1 | **1** | −1 |
+| QC-дрейф конца / макс. границ | −199.2 / −260.5 мс | 0.0 / 16.667 мс | **0.667 / 16.667 мс** | ≤33 мс |
+| I / TP | −16.7 / −1.3 | −16.0 / −2.1 | **−16.0 / −2.1** | норма |
+| ASR LCS / покрытие | 76/79 / 79/79 | 77/79 / 79/79 | **77/79 / 79/79** | ≥ baseline |
+
+Детерминизм v4.1 проверен на AniSub-тексте: 2 прогона seed 0 → одинаковый `plan.json`
+(sha256 `F8114BBEF7F3A23B6D0E1C3A29CFA89BEAC342355CD17E0CC7B18E5167BF30C2`,
+`out/ab/quality_v41/determinism/anisub_run{1,2}_plan.json`); старые 5 планов v4 сохранены
+(`c317ef47…`). Время/память не выросли: изменения v4.1 уменьшили число видеоклипов в локальном A/B
+(45→30 на AniSub) и не добавили тяжёлых проходов. Старые числа v4 — в `bench.v4_acceptance`.
+
 ## 4. Почему fixed быстрее (и где он тратит больше)
 
 | Изменение | Эффект на время |
@@ -78,12 +104,15 @@ TP=−2.1 dBTP, дрейф конца 0.0 мс, макс. дрейф грани�
 
 ## 6. Мелкие рендеры (для контекста)
 
-| Ролик | Клипов / субклипов | Кадров | Длительность | I / TP | Время (лог) |
+| Ролик | Клипов / видеовставок | Кадров | Длительность | I / TP | Время (лог) |
 |---|---|---|---|---|---|
-| Корневой `demo` (v4) | 6 / 14 | 82 | 2.733 с | −16.0 / −2.3 | 7 с (`out/qc/root_demo.log`, вместе с догрузкой модели) |
+| Корневой `demo` (v4, старый) | 6 / 14 | 82 | 2.733 с | −16.0 / −2.3 | 7 с (`out/qc/root_demo.log`, вместе с догрузкой модели) |
+| Корневой `demo` (v4.1) | 2 / 2 | 17 | 0.567 с | −16.0 / −2.5 | 2 с (`out/repro/demo_v41c.log`; артефакт `out/ab/quality_v41/root_demo_v41/`) |
 | Корневой stdin «добро пожаловать все хорошо» (v4) | 2 / 2 | 42 | 1.400 с | −16.0 / −2.5 | 2 с (`out/qc/root_stdin.log`) |
 | splice «всехорошо всехорошо» (v4) | 2 / 4 | 64 | 2.133 с | −16.0 / −2.5 | — (`out/ab/splice/after`) |
+| splice «всехорошо всехорошо» (v4.1) | 2 / 2 | 64 | 2.133 с | −16.0 / −2.5 | — (`out/ab/quality_v41/splice`) |
 | «в вдохновение» (v4) | 2 / 2 | 38 | 1.267 с | −16.0 / −2.5 | — (`out/ab/morph/after_v_vdohnovenie`) |
+| «в вдохновение» (v4.1) | 2 / 2 | 38 | 1.267 с | −16.0 / −2.5 | — (`out/ab/quality_v41/morph`) |
 
 ## 7. Воспроизведение
 
@@ -92,6 +121,10 @@ TP=−2.1 dBTP, дрейф конца 0.0 мс, макс. дрейф грани�
 python out\qc\run_timed.py out\qc\bench_baseline.json -- python out\qc\run_baseline_stress.py
 $env:QWN_ROOT='D:\splicing\out\qc\sandbox'; $env:QWN_OUT='D:\splicing\out\qc\sandbox\out'; $env:QWN_DB='D:\splicing\out\qc\sandbox\voice.db'
 python out\qc\run_timed.py out\qc\bench_fixed.json -- python out\qc\run_fixed_stress.py 0
+# v4.1 (отдельная БД-копия и QWN_OUT, чтобы не трогать 5 исторических sandbox-планов):
+Copy-Item out\qc\sandbox\voice.db out\repro\v41_bench.sqlite
+$env:QWN_OUT='D:\splicing\out\repro\v41_bench'; $env:QWN_DB='D:\splicing\out\repro\v41_bench.sqlite'
+python out\qc\run_timed.py out\qc\v41_bench_fixed.json -- python out\qc\run_fixed_stress.py 0
 ```
 
 Скрипты `run_baseline_stress.py`/`run_fixed_stress.py` читают `out/qc/stress_text.txt`, вызывают

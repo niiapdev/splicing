@@ -1,0 +1,58 @@
+﻿== 1. Обязательные артефакты ==
+  [OK] AUDIT.md
+  [OK] qqqf.py
+  [OK] CHANGELOG.md
+  [OK] BENCH.md
+  [OK] README.md
+  [OK] requirements.txt
+  [OK] verify_repo.py
+  [OK] out/qc_report.json
+  [OK] 19427324005040.mp4
+  [OK] voice.db
+  [OK] models/silero_vad.onnx
+  [OK] vosk-model-small-ru-0.22/am/final.mdl
+  [OK] out/qc/baseline_qc.json
+  [OK] out/qc/fixed_qc_final.json
+  [OK] out/qc/root_demo_qc.json
+  [OK] out/qc/bench_baseline.json
+  [OK] out/qc/bench_fixed.json
+  [OK] out/qc/final_cli_qc.json
+  [OK] out/qc/sandbox/out/msg_1797833960/result.mp4
+  [OK] out/baseline/sandbox/out/msg_1797833180/result.mp4
+  [OK] out/msg_1797833990/result.mp4
+  [OK] out/msg_1797833994/result.mp4
+  [OK] out/msg_1797915459/result.mp4
+== 2. A/B-артефакты (WAV/PNG/metrics) ==
+  [OK] out/ab/sync
+  [OK] out/ab/splice
+  [OK] out/ab/trim
+  [OK] out/ab/loudness
+  [OK] out/ab/video
+  [OK] out/ab/morph
+== 3. out/qc_report.json ==
+  [OK] JSON валиден
+  [OK] все проверки PASS — 14/14
+  [OK] 14 проверок
+  [OK] все checks[*].pass = True
+  [OK] список checks полный
+  [OK] источник не изменён — 1dedcdfad28f53e2…
+  [OK] sha256 qqqf.py совпадает с отчётом
+== 4. qqqf.py / voice.db ==
+  [OK] qqqf.py парсится — 2018 строк, 69 функций
+  [OK] _resolve_src/_base_name есть
+  [OK] таблицы БД — ['done', 'file_meta', 'files_v2', 'meta', 'words']
+  [OK] index_version=2
+  [OK] 54 слова, 1 файл — 54 слов, 1 файл
+== 5. Детерминизм (5 plan.json, seed=0) ==
+  [OK] 5 plan.json существуют
+  [OK] plan.json побайтово равны — c317ef47f3266bcc…
+== 6. Ключевые числа отчёта ==
+  stress fixed: 35 клипов, 1661 кадров, дрейф конца 0.667 мс, I=-16.0 LUFS, TP=-2.1 dBTP
+  [OK] дрейф конца ≤ 33 мс
+  [OK] I = −16.0 ± 0.5
+  [OK] TP ≤ −1.5 dBTP
+  [OK] клипнутых 0
+  [OK] время ≤ 1.5× baseline — 0.893×
+  [OK] RAM ≤ 12 ГБ — 566.4 МБ
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ

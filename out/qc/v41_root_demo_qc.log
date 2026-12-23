@@ -1,0 +1,5 @@
+﻿[QC] out\ab\quality_v41\root_demo_v41
+  клипов 2 (субклипов 2), кадров 17 / план 17, дрейф конца 0.667 мс, макс. дрейф границ 11.667 мс
+  громкость I=-16.0 LUFS, TP=-2.5 dBTP, SR=48000 Гц, клипнутых=0
+  ASR: LCS 0/2 = 0.0 | «сделать»
+  покрытие 2/11 = 0.1818; проверки: {'av_end_drift_le_33ms': True, 'av_boundary_drift_le_33ms': True, 'loudness_i_within_0.5lu': True, 'true_peak_le_-1.5dbtp': True, 'zero_hard_clipped_samples': True}

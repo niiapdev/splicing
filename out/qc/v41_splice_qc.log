@@ -1,0 +1,6 @@
+﻿[QC] out\ab\quality_v41\splice
+  клипов 2 (субклипов 2), кадров 64 / план 64, дрейф конца 0.333 мс, макс. дрейф границ 13.333 мс
+  громкость I=-16.0 LUFS, TP=-2.5 dBTP, SR=48000 Гц, клипнутых=0
+  стыки splice: 2 шт., max|Δ|=0.014008 (-37.07 dBFS), max отн. медианы=1.49, max отн. локального p95=0.66
+  ASR: LCS 0/2 = 0.0 | «все хорошо все хорошо»
+  покрытие 2/2 = 1.0; проверки: {'av_end_drift_le_33ms': True, 'av_boundary_drift_le_33ms': True, 'loudness_i_within_0.5lu': True, 'true_peak_le_-1.5dbtp': True, 'zero_hard_clipped_samples': True, 'splice_joints_clean_premaster': True, 'master_audio_aligned': True}

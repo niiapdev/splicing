@@ -1,0 +1,116 @@
+{
+  "msg_dir": "D:\\splicing\\out\\repro\\stress_final\\msg_1798001331",
+  "seed": 0,
+  "clips": 35,
+  "subclips": 35,
+  "planned_duration": 55.36666666666667,
+  "planned_frames": 1661,
+  "files": {
+    "result.mp4": true,
+    "audio.wav": true,
+    "master.wav": true,
+    "plan.json": true
+  },
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "nb_frames": 1661,
+    "duration": 55.366667,
+    "start_time": "0.000000",
+    "time_base": "1/30000",
+    "bit_rate": "13848"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 1,
+    "duration": 55.366,
+    "start_time": "0.000000",
+    "bit_rate": "169514"
+  },
+  "container": {
+    "duration": 55.366667,
+    "size_bytes": 1331982
+  },
+  "av": {
+    "end_drift_ms": 0.667,
+    "wav_duration": 55.366667,
+    "planned_vs_wav_ms": 0.0,
+    "end_drift_vs_wav_ms": 0.0,
+    "max_boundary_drift_ms": 16.667,
+    "planned_frames_match": true,
+    "master_lag_samples": 0,
+    "master_lag_ms": 0.0,
+    "master_lag_corr": 0.97698
+  },
+  "loudness": {
+    "result": {
+      "I": -16.0,
+      "LRA": 1.7,
+      "TP": -2.1
+    },
+    "master": {
+      "I": -16.0,
+      "LRA": 1.7,
+      "TP": -2.1
+    }
+  },
+  "clipping": {
+    "result_max_abs": 0.751114,
+    "result_clipped_samples_ge_0.9999": 0,
+    "result_samples": 2658304,
+    "wav_max_abs": 0.849976,
+    "wav_clipped_samples_ge_0.9999": 0,
+    "master_max_abs": 0.75,
+    "master_clipped_samples_ge_0.9999": 0,
+    "master_clipped_at_1.0": 0
+  },
+  "clicks": {
+    "n_planned_joints": 0,
+    "premaster_wav": {
+      "n_joints": 0,
+      "max_jump": null,
+      "max_jump_dbfs": null,
+      "max_ratio": null,
+      "max_ratio_p95": null,
+      "joints": []
+    },
+    "result_aac": {
+      "n_joints": 0,
+      "max_jump": null,
+      "max_jump_dbfs": null,
+      "max_ratio": null,
+      "max_ratio_p95": null,
+      "joints": []
+    }
+  },
+  "coverage": {
+    "input_tokens": 79,
+    "planned_tokens": 79,
+    "covered_tokens": 79,
+    "coverage": 1.0,
+    "skipped": []
+  },
+  "asr_roundtrip": {
+    "enabled": true,
+    "expected_words": 79,
+    "recognized_words": 82,
+    "lcs": 77,
+    "match_rate": 0.9747,
+    "asr_text": "сегодня прекрасная погода и мы идем гулять в парк здравствуйте дорогие друзья рады приветствовать вас на нашем праздники спасибо большое за внимание хорошего настроения привет как дела я сказал иди сюда да все хорошо добрый день уважаемые собрались здесь чтобы сказать самые теплые слова пусть каждый приносит радость удачу смотри слушай улыбаясь все будет замечательно раз два три четыре пять начинаем мы играть люблю смотреть кино читать книги слушать музыку приходите почаще до свидания новых встреч книги парк привет книги парк привет",
+    "expected_not_matched": [
+      "празднике",
+      "улыбайся"
+    ]
+  },
+  "checks": {
+    "av_end_drift_le_33ms": true,
+    "av_boundary_drift_le_33ms": true,
+    "loudness_i_within_0.5lu": true,
+    "true_peak_le_-1.5dbtp": true,
+    "zero_hard_clipped_samples": true,
+    "master_audio_aligned": true
+  }
+}

@@ -13,6 +13,13 @@ out/audit/tmp2/
 # Дубликат модели Vosk в песочнице baseline (основная модель в корне репо)
 out/baseline/sandbox/vosk-model-small-ru-0.22/
 
+# Рабочие/диагностические прогоны v4.1 (артефакты для отчёта скопированы в out/ab/quality_v41 и out/qc)
+out/repro/
+out/inspect_result/
+
+# Плохой серверный результат v4 (улика поста-аудита; копия для воспроизведения — в out/ab/quality_v41/server_result_v4)
+/result.mp4
+
 # ОС / редакторы
 Thumbs.db
 Desktop.ini
